@@ -70,12 +70,8 @@
   // without one the operating system's setting applies.
   var root = document.documentElement;
   var themeToggle = document.querySelector('[data-theme-toggle]');
-  var systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  var currentTheme = function () {
-    var chosen = root.getAttribute('data-theme');
-    if (chosen === 'dark' || chosen === 'light') { return chosen; }
-    return systemDark && systemDark.matches ? 'dark' : 'light';
-  };
+  // Light is the default; dark applies only when chosen.
+  var currentTheme = function () { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; };
   var labelTheme = function () {
     if (!themeToggle) { return; }
     var label = currentTheme() === 'dark' ? themeToggle.getAttribute('data-label-light') : themeToggle.getAttribute('data-label-dark');
@@ -91,7 +87,6 @@
       document.cookie = 'onyx-admin-theme=' + next + '; Path=/admin; Max-Age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
       labelTheme();
     });
-    if (systemDark && systemDark.addEventListener) { systemDark.addEventListener('change', labelTheme); }
   }
 
   // ------------------------------------------------------------------ Confirmation dialog
@@ -295,4 +290,71 @@
       thumb.src = select.getAttribute('data-raw-url').replace('00000000-0000-0000-0000-000000000000', encodeURIComponent(select.value));
     });
   });
+  // ------------------------------------------------------------------ Project key preview
+  // Shows the first issue key the typed project key will produce ("CRM" -> "CRM-1"); the server validates the key.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-key-input]'), function (input) {
+    var preview = input.parentElement.querySelector('[data-key-preview]');
+    var value = preview ? preview.querySelector('[data-key-preview-value]') : null;
+    if (!value) { return; }
+    var update = function () {
+      var key = input.value.trim().toUpperCase();
+      preview.hidden = !/^[A-Z][A-Z0-9]{1,9}$/.test(key);
+      value.textContent = key + '-1';
+    };
+    input.addEventListener('input', update);
+    update();
+  });
+
+  // ------------------------------------------------------------------ Conditional fields
+  // [data-show-when="Name=Value"] shows a field only while that choice is selected in its form (always shown without script).
+  Array.prototype.forEach.call(document.querySelectorAll('[data-show-when]'), function (field) {
+    var form = field.closest('form');
+    var rule = field.getAttribute('data-show-when').split('=');
+    if (!form || rule.length !== 2) { return; }
+    var update = function () {
+      var chosen = form.querySelector('[name="' + rule[0] + '"]:checked') || form.querySelector('select[name="' + rule[0] + '"]');
+      field.hidden = !chosen || chosen.value !== rule[1];
+    };
+    form.addEventListener('change', update);
+    update();
+  });
+
+  // ------------------------------------------------------------------ Form dialogs
+  // A <dialog data-form-dialog id="x"> opens as a modal for any same-page link to #x (also on arrival with #x in the address).
+  // Without script, or without <dialog> support, the same links show it in place through :target.
+  var formDialogOf = function (hash) {
+    if (!hash || hash.length < 2) { return null; }
+    var found = document.getElementById(decodeURIComponent(hash.slice(1)));
+    return found && found.matches('dialog[data-form-dialog]') && typeof found.showModal === 'function' ? found : null;
+  };
+  var openFormDialog = function (formDialog) { if (!formDialog.open) { formDialog.showModal(); } };
+  document.addEventListener('click', function (event) {
+    var closer = event.target instanceof Element ? event.target.closest('dialog[data-form-dialog] [data-dialog-close]') : null;
+    if (closer) {
+      event.preventDefault();
+      closer.closest('dialog').close();
+      return;
+    }
+
+    var link = event.target instanceof Element ? event.target.closest('a[href*="#"]') : null;
+    if (!link) { return; }
+    var url = new URL(link.href, window.location.href);
+    var formDialog = url.pathname === window.location.pathname ? formDialogOf(url.hash) : null;
+    if (formDialog) {
+      event.preventDefault();
+      openFormDialog(formDialog);
+    }
+  });
+  // Script is running, so the :target fallback is switched off (it would otherwise show the form again after closing).
+  Array.prototype.forEach.call(document.querySelectorAll('dialog[data-form-dialog]'), function (formDialog) {
+    if (typeof formDialog.showModal === 'function') { formDialog.setAttribute('data-enhanced', ''); }
+  });
+  var openFromAddress = function () {
+    var formDialog = formDialogOf(window.location.hash);
+    if (!formDialog) { return; }
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    openFormDialog(formDialog);
+  };
+  openFromAddress();
+  window.addEventListener('hashchange', openFromAddress);
 })();

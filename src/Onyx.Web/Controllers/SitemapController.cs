@@ -14,7 +14,7 @@ namespace Onyx.Web.Controllers;
 /// <c>/sitemap.xml</c> (index) and <c>/sitemaps/{lang}.xml</c>: live, indexable, self-canonical pages only, with hreflang alternates.
 /// <c>/robots.txt</c> blocks everything until launch (<see cref="SiteOptions.AllowIndexing"/>).
 /// </summary>
-public sealed class SitemapController(IPublicContentApiClient api, IPublicNewsApiClient news, SitePageCatalog sitePages, LanguageCatalog languages, IOptions<SiteOptions> site) : Controller
+public sealed class SitemapController(IPublicContentApiClient api, IPublicNewsApiClient news, SitePageCatalog sitePages, LanguageCatalog languages, LocalizedRouteTable routes, IOptions<SiteOptions> site) : Controller
 {
     private const string SitemapNamespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
     private const string XhtmlNamespace = "http://www.w3.org/1999/xhtml";
@@ -90,7 +90,13 @@ public sealed class SitemapController(IPublicContentApiClient api, IPublicNewsAp
                 languages.Languages
                     .Where(language => page.Translations.ContainsKey(language.Code))
                     .ToDictionary(language => language.Code, language => sitePages.UnencodedPathFor(page.Key, language.Code)!, StringComparer.Ordinal)));
-        var entries = new[] { home }.Concat(sitePageEntries).Concat(result.Value).Concat(newsResult.Value);
+        // Code-owned landing pages that exist only in some languages (the Arabic creative portfolio): listed in those languages only.
+        var landingEntries = new[] { Portfolio.PortfolioPages.Portfolio }
+            .Select(key => routes.PathFor(key, lang))
+            .OfType<string>()
+            .Select(path => Uri.UnescapeDataString(path))
+            .Select(path => new SitemapEntryResponse(path, null, new Dictionary<string, string>(StringComparer.Ordinal) { [lang] = path }));
+        var entries = new[] { home }.Concat(sitePageEntries).Concat(landingEntries).Concat(result.Value).Concat(newsResult.Value);
         var document = Write(writer =>
         {
             writer.WriteStartElement("urlset", SitemapNamespace);

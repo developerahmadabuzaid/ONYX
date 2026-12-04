@@ -1,0 +1,340 @@
+@model Onyx.Web.Portfolio.PortfolioPageModel
+@inject Onyx.Web.Localization.LocalizedRouteTable Routes
+@inject Onyx.Web.Content.SitePages.SitePageCatalog SitePages
+@{
+    // The creative portfolio, built from the site's own components (page hero, blocks, steps, buttons, call-to-action band) so it
+    // reads as one page of the website. SEO comes from the controller through SeoContext. The only page-specific pieces are the
+    // galleries (site.css → "Creative portfolio") and the video / image viewers (onyx-portfolio/js + css).
+    var assets = Url.Content("~/onyx-portfolio/");
+    var links = Onyx.Web.Content.SiteLinks.For(Routes, SitePages, "ar");
+    var ctaTarget = Model.CtaTarget;
+    var ctaRel = Model.CtaRel;
+
+    // The works as they appear on the page: thumbnail -s.webp (600px wide), full size -l.webp, both under onyx-portfolio/img.
+    var videoWorks = new (string Id, string Thumb, int Width, int Height)[] { ("1PQQwtPi0hYIaahJnljXaVxaLtd4y1gpk", "v1", 600, 962), ("1IphcG4vtlLq5CyKkwL1UcNahPFl8PqsJ", "v2", 600, 1067), ("1BAZjLukzBn45bbmIRHryb_crSmEqQjpW", "v3", 600, 1067), ("1Vc6DKzzdL-OJ1enb0QNj8-ccCcqyoi2C", "v4", 600, 1067), ("13n3g_vUnIVIFSD2Hisg--9mb95ysHf5J", "v5", 600, 1067), ("1fdXfq_YsaGoQlngmDNWhonIOf8CbhCFd", "v6", 600, 1067), ("15wTDcpuchc6p3aga5qUzFvLNPFOqhJRM", "v7", 600, 1067) };
+    var aiWorks = new (string Id, string Thumb, int Width, int Height)[] { ("1NNJZDynx-SsWzH5txcgKFgB7RdzJThjH", "ai1", 600, 338), ("1dYxReVtI9c8Yy1sP64e8Rsll7J7XCOqU", "ai2", 600, 1067), ("1YKGihiIFF7M1dhSZmyhm9HiCGfqdLeWy", "ai3", 600, 1067), ("16VFuORC2ld_npxvnZLqueExpScT8tDPp", "ai4", 600, 1067), ("1vA0PoNAoD20YlFoqlFxJMlhYTsAnJCyX", "ai5", 600, 1067), ("1qKQat1lR66AWJT0G7o1zeXqQEl19MTgy", "ai6", 600, 1067), ("1lKSvMKropjZ_Z3pn0QfBJqYL2UNHoAdE", "ai7", 600, 1067) };
+    var identityWorks = new (string Name, int Width, int Height)[] { ("logo13", 600, 462), ("logo14", 600, 450), ("logo03", 596, 842), ("logo04", 596, 843), ("logo09", 355, 350), ("logo08", 600, 1165), ("logo11", 600, 600), ("logo16", 600, 848), ("logo05", 596, 843), ("logo10", 596, 1076), ("logo01", 600, 784) };
+    var adWorks = new (string Name, int Width, int Height)[] { ("sr02", 600, 777), ("sr07", 600, 600), ("sr01", 600, 600), ("sr05", 600, 593), ("sr04", 600, 429), ("sr03", 600, 429), ("sr06", 600, 450) };
+    var coverGroups = new (string Title, (string Name, int Width, int Height)[] Works)[]
+    {
+        ("تصاميم مقترحة لحفل جوائز أزياء", new (string Name, int Width, int Height)[] { ("fa05", 600, 400), ("fa01", 600, 337), ("fa02", 600, 337), ("fa03", 600, 337), ("fa04", 600, 337) }),
+        ("أغلفة عروض لمقترحات رياضية", new (string Name, int Width, int Height)[] { ("spc02", 600, 400), ("spc01", 600, 379), ("spc04", 600, 327) }),
+    };
+    var presentationGroups = new (string Title, (string Name, int Width, int Height)[] Works)[]
+    {
+        ("الهوية وتطبيقاتها", new (string Name, int Width, int Height)[] { ("dc35", 600, 469), ("dc36", 600, 450), ("dc39", 600, 450), ("dc38", 600, 531), ("dc06", 600, 337), ("dc26", 600, 337) }),
+        ("الغلاف والصفحات الافتتاحية", new (string Name, int Width, int Height)[] { ("dc12", 600, 338), ("dc37", 600, 338), ("dc20", 600, 338), ("dc13", 600, 338), ("dc29", 600, 338), ("dc23", 600, 338) }),
+        ("صفحات داخلية من العرض", new (string Name, int Width, int Height)[] { ("dc14", 600, 338), ("dc07", 600, 338), ("dc15", 600, 338), ("dc02", 600, 338), ("dc03", 600, 338), ("dc16", 600, 338), ("dc04", 600, 337), ("dc05", 600, 337), ("dc01", 600, 338), ("dc09", 600, 338), ("dc28", 600, 337), ("dc34", 600, 338), ("dc27", 600, 337), ("dc17", 600, 338), ("dc18", 600, 338), ("dc11", 600, 338), ("dc19", 600, 337), ("dc31", 600, 338), ("dc32", 600, 338), ("dc30", 600, 338), ("dc25", 600, 338) }),
+    };
+    var profileGroups = new (string Title, (string Name, int Width, int Height)[] Works)[]
+    {
+        ("بروفايل تطوير واستثمار عقاري", new (string Name, int Width, int Height)[] { ("ithaq_dev_1", 600, 400), ("ithaq_dev_5", 600, 400), ("ithaq_dev_7", 600, 400), ("ithaq_dev_8", 600, 400), ("ithaq_dev_6", 600, 400), ("ithaq_dev_13", 600, 400) }),
+        ("بروفايل منتجات وحلول نوافذ وأبواب", new (string Name, int Width, int Height)[] { ("ithaq_home_8", 600, 338), ("ithaq_home_5", 600, 338), ("ithaq_home_1", 600, 338), ("ithaq_home_2", 600, 338), ("ithaq_home_11", 600, 338), ("ithaq_home_14", 600, 338) }),
+        ("بروفايل شركة صناعية", new (string Name, int Width, int Height)[] { ("samif_27", 600, 423), ("samif_29", 600, 423), ("samif_1", 600, 423), ("samif_26", 600, 423), ("samif_30", 600, 423), ("samif_31", 600, 423), ("samif_10", 600, 423) }),
+        ("بروفايل مقاولات عامة", new (string Name, int Width, int Height)[] { ("makasib_2", 600, 424), ("makasib_1", 600, 424), ("makasib_8", 600, 424), ("makasib_9", 600, 424), ("makasib_15", 600, 424), ("makasib_12", 600, 424), ("makasib_16", 600, 424) }),
+        ("موكابات بروفايلات مطبوعة", new (string Name, int Width, int Height)[] { ("arma06", 600, 450), ("arma01", 600, 450), ("arma02", 600, 450), ("arma03", 600, 450), ("arma05", 600, 450), ("arma07", 600, 450), ("arma04", 600, 450), ("alk01", 600, 450), ("alk02", 600, 450), ("alk03", 600, 450), ("alk04", 600, 450) }),
+        ("بروفايلات خدمات إقامة وهندسة", new (string Name, int Width, int Height)[] { ("mashaer_1", 600, 857), ("mashaer_2", 600, 857), ("mashaer_4", 600, 857), ("ares_1", 600, 777), ("ares_9", 600, 777), ("ares_13", 600, 777) }),
+    };
+    var services = new (string Thumb, int Width, int Height, string Title, string Text, string Anchor)[]
+    {
+        ("v6", 600, 1067, "التصوير وإنتاج الفيديو", "إعلانات وريلز ومحتوى للمنصات", "videos"),
+        ("ai3", 600, 1067, "إنتاج الفيديو بالذكاء الاصطناعي", "مشاهد إبداعية تُنتج بالذكاء الاصطناعي", "ai-videos"),
+        ("v2", 600, 1067, "الأفكار والسيناريوهات", "فكرة ونص مكتوب لكل منصة", "talents"),
+        ("v7", 600, 1067, "توفير المودلز", "الوجوه المناسبة لكل عمل", "talents"),
+        ("v3", 600, 1067, "المشاهير والممثلون", "ترشيح وتنسيق وتعاقد", "talents"),
+        ("logo14", 600, 450, "الهوية البصرية والتصميم", "شعارات وهويات وتصاميم إعلانية", "identity"),
+        ("arma06", 600, 450, "البروفايلات والعروض", "محتوى وإخراج بروفايلات وعروض تقديمية", "profiles"),
+    };
+    var talents = new (string Name, int Width, int Height, string Title, string Text)[]
+    {
+        ("ai7", 600, 1067, "شباب ورجال", "وجوه مناسبة لكل حملة"),
+        ("v2", 600, 1067, "بنات وسيدات", "حضور يعكس هوية علامتك"),
+        ("v1", 600, 962, "أطفال وعائلات", "بموافقة أولياء الأمور"),
+    };
+    var steps = new (string Title, string Text)[]
+    {
+        ("اختيار المواهب", "نرشّح الوجوه المناسبة لفكرتك وجمهورك."),
+        ("التنسيق والتعاقد", "نتولّى التواصل والاتفاق والجدولة."),
+        ("الفكرة والسيناريو", "نكتب النص والمشاهد لكل منصة."),
+        ("التصوير", "فريق تصوير وإخراج متكامل."),
+        ("الإنتاج والمونتاج", "مونتاج وألوان وصوت بجودة إعلانية."),
+        ("التسليم النهائي", "نسلّمك العمل جاهزاً للنشر."),
+    };
+
+    // A gallery of zoomable works: natural proportions in a masonry of columns; the viewer opens the full size and steps
+    // through the works of the same [data-gallery] section.
+    void Gallery((string Name, int Width, int Height)[] works, string label)
+    {
+        <ul class="pf-gallery" role="list">
+            @foreach (var work in works)
+            {
+                <li class="pf-gallery__item">
+                    <a class="pf-tile zoom" href="@(assets)img/@(work.Name)-l.webp" data-full="@(assets)img/@(work.Name)-l.webp" data-work="@work.Name" aria-label="تكبير: @label">
+                        <img src="@(assets)img/@(work.Name)-s.webp" width="@work.Width" height="@work.Height" alt="@label — عمل من أعمال أونيكس" loading="lazy" decoding="async">
+                        <span class="pf-tile__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2M11 8v6M8 11h6" /></svg></span>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+
+    // Videos open in the site's player (a Google Drive preview, loaded only on click); without script the link opens Drive.
+    void Videos((string Id, string Thumb, int Width, int Height)[] works, string label)
+    {
+        <ul class="pf-gallery pf-gallery--videos" role="list">
+            @for (var index = 0; index < works.Length; index++)
+            {
+                var work = works[index];
+                var title = $"{label} — فيديو {index + 1}";
+                <li class="pf-gallery__item">
+                    <a class="pf-tile pf-tile--video vid" href="https://drive.google.com/file/d/@(work.Id)/view" target="_blank" rel="noopener" data-vid="@work.Id" data-orient="@(work.Width > work.Height ? "h" : "v")" data-title="@title" aria-label="تشغيل: @title">
+                        <img src="@(assets)img/@(work.Thumb)-s.webp" width="@work.Width" height="@work.Height" alt="لقطة من @title" loading="lazy" decoding="async">
+                        <span class="pf-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+
+    // A short call-to-action band between sections.
+    void Band(string sectionId, string title, string text, string action)
+    {
+        <aside class="pf-band" data-section="@sectionId" aria-label="@title" data-reveal>
+            <div class="pf-band__text">
+                <h2 class="pf-band__title">@title</h2>
+                <p>@text</p>
+            </div>
+            <a class="button button--primary button--arrow" href="@Model.CtaHref" target="@ctaTarget" rel="@ctaRel" data-wa data-section="@sectionId" data-cta="band"><span>@action</span></a>
+        </aside>
+    }
+}
+@section Scripts {
+    <link rel="stylesheet" href="@(assets)css/onyx-portfolio.css" asp-append-version="true">
+    <script src="@(assets)js/onyx-portfolio.js" asp-append-version="true" defer></script>
+}
+<div class="pf onx-pf@(Model.ShowWhatsApp ? string.Empty : " no-wa")" id="onx-pf" data-site-home="@Model.SiteHome" data-cta-href="@Model.CtaHref" data-wa-number="@Model.WhatsAppNumber" data-wa-message="@Model.WhatsAppMessage" data-consent-analytics="@Model.ConsentAnalytics" data-consent-marketing="@Model.ConsentMarketing">
+
+    <header class="page-hero page-hero--service pf-hero" id="cover" data-section="cover">
+        <div class="container page-hero__inner pf-hero__inner">
+            <div class="page-hero__copy">
+                <p class="label">أونيكس للإنتاج الإبداعي</p>
+                <h1 class="page-title">من الفكرة <span class="pf-accent">إلى الظهور</span></h1>
+                <p class="lead page-hero__lead">نصنع محتوى بصريًا للشركات والعلامات التجارية: نطوّر الفكرة، ونجهّز المواهب، ونصوّر ونصمّم حتى يصبح العمل جاهزًا للنشر.</p>
+                <div class="page-hero__actions">
+                    <a class="button button--primary button--arrow" href="@Model.CtaHref" target="@ctaTarget" rel="@ctaRel" data-wa data-section="cover" data-cta="hero"><span>تواصل معنا</span></a>
+                    <a class="button button--secondary" href="#videos"><span>شاهد أعمالنا</span></a>
+                </div>
+                <ul class="pf-pills" role="list" aria-label="خدماتنا الإبداعية">
+                    <li><a href="#videos">التصوير وإنتاج الفيديو</a></li>
+                    <li><a href="#ai-videos">الفيديو بالذكاء الاصطناعي</a></li>
+                    <li><a href="#talents">المودلز والمواهب</a></li>
+                    <li><a href="#identity">الهوية البصرية</a></li>
+                    <li><a href="#profiles">البروفايلات والعروض</a></li>
+                </ul>
+            </div>
+            <div class="pf-collage">
+                <a class="pf-tile pf-tile--video pf-collage__main vid" href="https://drive.google.com/file/d/1Vc6DKzzdL-OJ1enb0QNj8-ccCcqyoi2C/view" target="_blank" rel="noopener" data-vid="1Vc6DKzzdL-OJ1enb0QNj8-ccCcqyoi2C" data-orient="v" data-title="المقدمة — فيديو" aria-label="تشغيل: فيديو من أعمال أونيكس">
+                    <img src="@(assets)img/v4-s.webp" width="600" height="1067" alt="لقطة من فيديو من أعمال أونيكس" fetchpriority="high" decoding="async">
+                    <span class="pf-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+                </a>
+                <a class="pf-tile pf-collage__side zoom" href="@(assets)img/sr01-l.webp" data-full="@(assets)img/sr01-l.webp" data-work="sr01" aria-label="تكبير: تصميم إعلاني">
+                    <img src="@(assets)img/sr01-s.webp" width="600" height="600" alt="تصميم إعلاني — عمل من أعمال أونيكس" decoding="async">
+                </a>
+                <a class="pf-tile pf-collage__side zoom" href="@(assets)img/ithaq_dev_1-l.webp" data-full="@(assets)img/ithaq_dev_1-l.webp" data-work="ithaq_dev_1" aria-label="تكبير: بروفايل شركة">
+                    <img src="@(assets)img/ithaq_dev_1-s.webp" width="600" height="400" alt="بروفايل شركة — عمل من أعمال أونيكس" decoding="async">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container page-layout">
+        <div class="page-body">
+
+            <section class="block" id="about" data-section="about" aria-labelledby="pf-about-title">
+                <header class="block__head" data-reveal>
+                    <p class="label">ما نقدّمه</p>
+                    <h2 id="pf-about-title" class="block__title">من الفكرة إلى العمل النهائي</h2>
+                    <p class="block__lead">في أونيكس، نساعد الشركات والعلامات التجارية على تقديم أعمالها بمحتوى بصري يعكس قيمتها. نطوّر الفكرة، ونجهّز المودلز والمواهب، ونتولّى التصوير والمونتاج والتصميم وصولًا إلى أعمال متناسقة وجاهزة للنشر.</p>
+                </header>
+                <ul class="pf-services" role="list">
+                    @foreach (var service in services)
+                    {
+                        <li data-reveal>
+                            <a class="pf-service" href="#@service.Anchor">
+                                <span class="pf-service__media"><img src="@(assets)img/@(service.Thumb)-s.webp" width="@service.Width" height="@service.Height" alt="" loading="lazy" decoding="async"></span>
+                                <span class="pf-service__title">@service.Title</span>
+                                <span class="pf-service__text">@service.Text</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </section>
+
+            <section class="block" id="videos" data-section="videos" data-gallery="videos" aria-labelledby="pf-videos-title">
+                <header class="block__head" data-reveal>
+                    <p class="label">الفيديو</p>
+                    <h2 id="pf-videos-title" class="block__title">أعمال الفيديو</h2>
+                    <p class="block__lead">إعلانات وريلز ومحتوى للمنصات، من الفكرة والسيناريو حتى التصوير والمونتاج. اضغط على أي عمل لمشاهدته.</p>
+                </header>
+                @{ Videos(videoWorks, "أعمال الفيديو"); }
+            </section>
+
+            @{ Band("videos", "لنحوّل فكرتك إلى واقع", "من الفكرة والسيناريو إلى التصوير والمونتاج — فريق واحد يتولّى إنتاج محتواك حتى يصبح جاهزاً للنشر.", "خلّنا نبدأ مشروعك"); }
+
+            <section class="block" id="ai-videos" data-section="ai-videos" data-gallery="ai-videos" aria-labelledby="pf-ai-title">
+                <header class="block__head" data-reveal>
+                    <p class="label">الذكاء الاصطناعي</p>
+                    <h2 id="pf-ai-title" class="block__title">فيديوهات <span class="pf-accent" dir="ltr">AI</span></h2>
+                    <p class="block__lead">نحوّل الأفكار إلى مشاهد إبداعية بالذكاء الاصطناعي، لنمنح العلامات التجارية حضوراً بصرياً مختلفاً.</p>
+                </header>
+                @{ Videos(aiWorks, "فيديوهات AI"); }
+            </section>
+
+            @{ Band("ai-videos", "فكرتك تستحق مشهداً لا يُنسى", "نصمّم لعلامتك مشاهد إبداعية بالذكاء الاصطناعي تناسب حملتك ومنصاتك.", "اطلب استشارة مجانية"); }
+
+            <section class="block" id="talents" data-section="talents" data-gallery="talents" aria-labelledby="pf-talents-title">
+                <header class="block__head" data-reveal>
+                    <p class="label">المواهب</p>
+                    <h2 id="pf-talents-title" class="block__title">المودلز والمواهب</h2>
+                    <p class="block__lead">نوفر لك الوجوه والمواهب المناسبة لكل فكرة، من المودلز والممثلين بمختلف الأعمار إلى المشاهير وصناع المحتوى، بما يتناسب مع هوية علامتك التجارية وأهداف حملتك.</p>
+                </header>
+                <ul class="pf-talents" role="list">
+                    @foreach (var talent in talents)
+                    {
+                        <li data-reveal>
+                            <a class="pf-tile pf-talent zoom" href="@(assets)img/@(talent.Name)-l.webp" data-full="@(assets)img/@(talent.Name)-l.webp" data-work="@talent.Name" aria-label="تكبير: @talent.Title">
+                                <img src="@(assets)img/@(talent.Name)-s.webp" width="@talent.Width" height="@talent.Height" alt="@talent.Title" loading="lazy" decoding="async">
+                                <span class="pf-talent__label"><b>@talent.Title</b><small>@talent.Text</small></span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+                <ul class="pf-tags" role="list" aria-label="الفئات المتاحة" data-reveal>
+                    <li>مودلز شباب ورجال</li>
+                    <li>مودلز بنات وسيدات</li>
+                    <li>مودلز أطفال</li>
+                    <li>مختلف الفئات العمرية</li>
+                    <li>ممثلون وممثلات</li>
+                    <li>مشاهير وصنّاع محتوى</li>
+                </ul>
+                <h3 class="pf-subtitle">نتولّى العمل كاملاً حتى التسليم</h3>
+                <ol class="pf-steps" role="list">
+                    @for (var index = 0; index < steps.Length; index++)
+                    {
+                        <li class="pf-step" data-reveal>
+                            <span class="pf-step__number" dir="ltr">@((index + 1).ToString("00", System.Globalization.CultureInfo.InvariantCulture))</span>
+                            <h4 class="pf-step__title">@steps[index].Title</h4>
+                            <p class="pf-step__text">@steps[index].Text</p>
+                        </li>
+                    }
+                </ol>
+                <div class="pf-note" data-reveal>
+                    <p>عند مشاركة الأطفال نلتزم بالحصول على موافقة أولياء الأمور، وبيئة تصوير آمنة وساعات عمل مناسبة.</p>
+                    <a class="button button--secondary button--arrow" href="@Model.CtaHref" target="@ctaTarget" rel="@ctaRel" data-wa data-section="talents" data-cta="talents"><span>تواصل معنا لاختيار المواهب</span></a>
+                </div>
+            </section>
+
+            <section class="block" id="identity" data-section="identity" data-gallery="identity" aria-labelledby="pf-identity-title">
+                <header class="block__head" data-reveal>
+                    <p class="label">التصميم</p>
+                    <h2 id="pf-identity-title" class="block__title">الهويات البصرية</h2>
+                    <p class="block__lead">شعارات وأنظمة هوية بتطبيقات وألوان مدروسة لكل علامة.</p>
+                </header>
+                @{ Gallery(identityWorks, "الهويات البصرية"); }
+            </section>
+
+            <section class="block" id="ads" data-section="ads" data-gallery="ads" aria-labelledby="pf-ads-title">
+                <header class="block__head" data-reveal>
+                    <p class="label">التصميم</p>
+                    <h2 id="pf-ads-title" class="block__title">تصاميم ومواد إعلانية</h2>
+                    <p class="block__lead">حملة متكاملة لخدمات سفر وتنقّل فاخرة: بوسترات ومنشورات وبروشور.</p>
+                </header>
+                @{ Gallery(adWorks, "التصاميم الإعلانية"); }
+            </section>
+
+            <section class="block" id="covers" data-section="covers" data-gallery="covers" aria-labelledby="pf-covers-title">
+                <header class="block__head" data-reveal>
+                    <p class="label">التصميم</p>
+                    <h2 id="pf-covers-title" class="block__title">أغلفة وأفكار بصرية</h2>
+                    <p class="block__lead">نماذج تصميم لأغلفة عروض وهويات مقترحة لفعاليات ومبادرات.</p>
+                </header>
+                @foreach (var group in coverGroups)
+                {
+                    <h3 class="pf-subtitle">@group.Title</h3>
+                    Gallery(group.Works, "الأغلفة والأفكار البصرية");
+                }
+            </section>
+
+            @{ Band("design", "هوية وتصاميم تليق بعلامتك", "شعارات وهويات وحملات إعلانية وأغلفة مصمّمة بعناية لتظهر علامتك بالشكل الذي تستحقه.", "تواصل معنا"); }
+
+            <section class="block" id="presentations" data-section="presentations" data-gallery="presentations" aria-labelledby="pf-presentations-title">
+                <header class="block__head" data-reveal>
+                    <p class="label">العروض</p>
+                    <h2 id="pf-presentations-title" class="block__title">العروض التقديمية</h2>
+                    <p class="block__lead">عرض لمقترح سلسلة فعاليات ثقافية: هوية العرض وتطبيقاتها وصفحاته الداخلية — نموذج تصميم.</p>
+                </header>
+                @foreach (var group in presentationGroups)
+                {
+                    <h3 class="pf-subtitle">@group.Title</h3>
+                    Gallery(group.Works, "العروض التقديمية");
+                }
+            </section>
+
+            <section class="block" id="profiles" data-section="profiles" data-gallery="profiles" aria-labelledby="pf-profiles-title">
+                <header class="block__head" data-reveal>
+                    <p class="label">البروفايلات</p>
+                    <h2 id="pf-profiles-title" class="block__title">بروفايلات الشركات</h2>
+                    <p class="block__lead">أغلفة وصفحات داخلية وموكابات بإخراج يعكس هوية كل جهة ويقدّم خدماتها بوضوح.</p>
+                </header>
+                @foreach (var group in profileGroups)
+                {
+                    <h3 class="pf-subtitle">@group.Title</h3>
+                    Gallery(group.Works, "بروفايلات الشركات");
+                }
+            </section>
+
+            @{ Band("profiles", "بروفايل يقدّم شركتك بثقة", "نكتب المحتوى ونخرج بروفايلك وعروضك التقديمية بهوية متناسقة وتصميم احترافي.", "اطلب استشارة مجانية"); }
+
+            <section class="block" id="digital" data-section="digital" aria-labelledby="pf-digital-title">
+                <header class="block__head" data-reveal>
+                    <p class="label">الحلول الرقمية</p>
+                    <h2 id="pf-digital-title" class="block__title">إبداعنا يمتد إلى تجربتك الرقمية</h2>
+                    <p class="block__lead">نطوّر المواقع والمتاجر الإلكترونية وتطبيقات الموبايل، ونقدّم حلولنا التقنية ومنتجاتنا المدعومة بالذكاء الاصطناعي، لنساعد الشركات على تطوير أعمالها وتقديم تجارب رقمية متكاملة.</p>
+                </header>
+                <ul class="pf-digital" role="list">
+                    <li class="pf-digital__item" data-reveal><span class="pf-digital__icon" aria-hidden="true"><partial name="_Icon" model='"globe"' /></span>المواقع الإلكترونية</li>
+                    <li class="pf-digital__item" data-reveal><span class="pf-digital__icon" aria-hidden="true"><partial name="_Icon" model='"modules"' /></span>تطبيقات الموبايل</li>
+                    <li class="pf-digital__item" data-reveal><span class="pf-digital__icon" aria-hidden="true"><partial name="_Icon" model='"store"' /></span>المتاجر الإلكترونية</li>
+                    <li class="pf-digital__item" data-reveal><span class="pf-digital__icon" aria-hidden="true"><partial name="_Icon" model='"ai"' /></span>حلول الذكاء الاصطناعي</li>
+                </ul>
+                @if (links.Services is not null)
+                {
+                    <p class="pf-digital__more" data-reveal><a class="link-arrow" href="@links.Services">استكشف خدماتنا التقنية</a></p>
+                }
+            </section>
+        </div>
+    </div>
+
+    <section class="cta" id="contact" data-section="contact" aria-labelledby="pf-contact-title">
+        <div class="container cta__inner" data-reveal>
+            <h2 id="pf-contact-title" class="heading-xl">اكتشف ما يمكن أن نبنيه لأعمالك</h2>
+            <p class="lead">تواصل @(Model.ShowWhatsApp ? "معنا الآن عبر واتساب" : "معنا")، وتعرّف على أعمالنا وحلولنا ومنتجاتنا.</p>
+            <div class="cta__actions">
+                <a class="button button--primary button--arrow" href="@Model.CtaHref" target="@ctaTarget" rel="@ctaRel" data-wa data-section="contact" data-cta="final_contact"><span>خلّنا نبدأ مشروعك</span></a>
+                @if (links.Services is not null)
+                {
+                    <a class="button button--secondary" href="@links.Services"><span>استكشف خدماتنا</span></a>
+                }
+            </div>
+            @if (Model.ShowWhatsApp && Model.WhatsAppDisplay is { } number)
+            {
+                <p class="pf-contact-number">واتساب: <a href="@Model.CtaHref" target="_blank" rel="noopener" data-wa data-section="contact" data-cta="contact_number" dir="ltr">@number</a></p>
+            }
+        </div>
+    </section>
+
+    @if (Model.ShowWhatsApp)
+    {
+        <a class="wa-float" href="@Model.CtaHref" target="_blank" rel="noopener" data-wa data-section="float" data-cta="floating" aria-label="تواصل معنا عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2zm4.4 11.7c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z" /></svg></a>
+    }
+</div>

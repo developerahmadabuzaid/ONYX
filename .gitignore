@@ -499,3 +499,9 @@ TestResults/
 
 # Local development artefacts (e.g. Worker mail pickup directory)
 .local/
+
+# Local working files (media work, build checks) at any level
+.work/
+
+# Local build output folders created by isolated builds
+.scratch/

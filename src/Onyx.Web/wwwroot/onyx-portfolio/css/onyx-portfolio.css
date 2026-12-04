@@ -1,0 +1,45 @@
+/* Creative portfolio: the video player and the image viewer (created by js/onyx-portfolio.js) and the optional WhatsApp float.
+   Everything else on the page is styled by the site itself (/css/site.css → "Creative portfolio"). */
+
+/* ---------- floating WhatsApp (only rendered when Portfolio:ShowWhatsApp is on) ---------- */
+.onx-pf .wa-float { position: fixed; inset-inline-start: max(16px, env(safe-area-inset-left)); inset-block-end: max(16px, env(safe-area-inset-bottom)); z-index: 40;
+  width: 56px; height: 56px; border-radius: 50%; background: #1d9b55; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 26px rgba(16, 120, 60, .35), 0 0 0 4px rgba(255, 255, 255, .7);
+  opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .45s, transform .45s; }
+.onx-pf .wa-float.on { opacity: 1; transform: none; pointer-events: auto; }
+.onx-pf .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+.onx-pf .wa-float:focus-visible { outline: 2px solid var(--teal-2, #0a7d76); outline-offset: 3px; }
+
+/* ---------- viewers ---------- */
+.onx-modal { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center; flex-direction: column;
+  padding: max(56px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom)); background: rgba(11, 19, 32, .9);
+  font-family: var(--font, sans-serif); direction: rtl; }
+.onx-modal.open { display: flex; animation: onxFade .3s ease; }
+@keyframes onxFade { from { opacity: 0; } to { opacity: 1; } }
+.onx-modal button:focus-visible, .onx-modal a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.onx-modal .m-close { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, .14); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.onx-modal .m-close svg { width: 22px; height: 22px; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.onx-modal .m-close:hover { background: rgba(255, 255, 255, .26); }
+.onx-modal .m-frame { position: relative; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+.onx-modal .m-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.onx-modal .m-frame.v { height: min(78vh, calc((100vw - 24px) * 16 / 9)); aspect-ratio: 9 / 16; }
+.onx-modal .m-frame.h { width: min(1100px, calc(100vw - 24px)); aspect-ratio: 16 / 9; max-height: 78vh; }
+.onx-modal .m-spin { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #d5dde8; font-size: 14px; }
+.onx-modal .m-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin-top: 14px; color: #d5dde8; font-size: 14px; text-align: center; }
+.onx-modal .m-bar a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+/* The viewer's call to action is the site's own primary button; it turns WhatsApp-green only when WhatsApp is on. */
+.onx-modal .m-bar .wa-mini { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; font-weight: 600;
+  color: #fff; background: var(--grad-cta, #066560); }
+.onx-modal .m-bar .wa-mini svg { width: 18px; height: 18px; fill: #fff; }
+.onx-modal .m-bar .wa-mini:has(svg) { background: #1d9b55; }
+.onx-modal .m-img { max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); object-fit: contain; border-radius: 10px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5); background: #fff; touch-action: pan-y pinch-zoom; user-select: none; }
+.onx-modal .m-nav { position: absolute; top: 50%; width: 48px; height: 48px; margin-top: -24px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .16); display: flex; align-items: center; justify-content: center; }
+.onx-modal .m-nav svg { width: 22px; height: 22px; stroke: #fff; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.onx-modal .m-prev { right: 12px; } .onx-modal .m-next { left: 12px; }
+.onx-modal .m-nav:hover { background: rgba(255, 255, 255, .3); }
+.onx-modal .m-count { direction: ltr; }
+html.onx-lock, html.onx-lock body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .onx-modal.open { animation: none; } .onx-pf .wa-float { transition: none; } }

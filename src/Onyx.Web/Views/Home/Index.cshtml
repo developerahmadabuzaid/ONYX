@@ -60,6 +60,10 @@
             <p class="lead hero__lead">@Copy["Home.Hero.Lead"]</p>
             <div class="hero__actions">
                 <a class="button button--primary button--arrow" href="#services"><span>@Copy["Home.Hero.Explore"]</span></a>
+                @if (links.Portfolio is { } heroPortfolio)
+                {
+                    <a class="button button--secondary" href="@heroPortfolio"><span>@Copy["Home.Hero.Portfolio"]</span></a>
+                }
                 @if (links.Contact is not null)
                 {
                     <a class="button button--secondary" href="@links.Contact"><span>@Copy["Home.Hero.Discuss"]</span></a>
@@ -294,6 +298,13 @@
                             {
                                 <p class="card__text">@item.Summary</p>
                             }
+                        </li>
+                    }
+                    @if (links.Portfolio is { } portfolio)
+                    {
+                        <li class="card" data-reveal>
+                            <h3 class="card__title"><a class="card__link" href="@portfolio">@Copy["Home.Work.Portfolio"]</a></h3>
+                            <p class="card__text">@T["Home.Work.Portfolio.Text"]</p>
                         </li>
                     }
                 </ul>

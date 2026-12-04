@@ -276,7 +276,7 @@ OnyxWebsite/
 - **Accessibility:** WCAG 2.2 AA, visible focus on every interactive element, accessible controls, `forced-colors` support.
 - **Performance:** LCP < 2.5s, INP < 200ms, CLS < 0.1. Self-hosted assets only. No frontend build step, no npm, no CSS framework — `tokens.css` + `site.css` + `admin.css` are hand-written and served directly, which is also what keeps CSP at `'self'`.
 - **Single source of truth:** all colour, spacing, radius, shadow and motion tokens live in `tokens.css`, linked by both the public site and the Admin, so the palette is changed in one place. Component styles never redefine a token.
-- **Admin dark theme (owner decision 2026-11-25).** The Admin only (never the public site) may switch to a dark theme: the dark token values live in `tokens.css` under `html[data-surface="admin"]` (explicit `data-theme="dark"`, or the device setting when the choice is `system`). Every dark text/surface pair was measured (lowest 6.5:1). White text sits only on the `--solid-*` fills or `--grad-cta`, which stay deep in both themes.
+- **Admin dark theme (owner decision 2026-11-25).** The Admin only (never the public site) may switch to a dark theme: the dark token values live in `tokens.css` under `html[data-surface="admin"]` (only when the user chooses `data-theme="dark"`; **light is the default** regardless of the device setting — owner decision 2026-11-26). Every dark text/surface pair was measured (lowest 6.5:1). White text sits only on the `--solid-*` fills or `--grad-cta`, which stay deep in both themes.
 - **Charts (owner decision 2026-11-25):** server-rendered SVG (`Areas/Admin/Charts`), no chart library; labels are HTML, every chart has a data-table fallback, and only real counts are drawn.
 
 ## 17. Coding standards

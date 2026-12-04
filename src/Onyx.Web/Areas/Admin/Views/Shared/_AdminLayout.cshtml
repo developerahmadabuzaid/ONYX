@@ -17,7 +17,7 @@
     var initials = string.Concat(displayName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => char.ToUpperInvariant(part[0])));
     var unread = shell?.UnreadNotifications ?? 0;
 
-    // Theme: an explicit choice ("dark"/"light") is kept in a small preference cookie; "system" follows the device (tokens.css).
+    // Theme: light by default; choosing dark (or back to light) is kept in a small preference cookie.
     var themeCookie = Context.Request.Cookies["onyx-admin-theme"];
     var theme = themeCookie is "dark" or "light" ? themeCookie : null;
 
@@ -39,7 +39,7 @@
     }
 }
 <!DOCTYPE html>
-<html lang="@lang" dir="@Languages.Direction(lang)" data-surface="admin" data-theme="@(theme ?? "system")">
+<html lang="@lang" dir="@Languages.Direction(lang)" data-surface="admin" data-theme="@(theme ?? "light")">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

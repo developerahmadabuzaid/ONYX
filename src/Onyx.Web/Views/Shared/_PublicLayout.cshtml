@@ -17,7 +17,9 @@
 @{
     var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
     var baseUrl = (Site.Value.PublicBaseUrl ?? string.Empty).TrimEnd('/');
-    var suggested = Suggestion.Suggest(Context, lang);
+    // "This page is also available in …" is only offered when it is true: a page that declares its language versions and has
+    // none in the suggested language (the Arabic-only creative portfolio) gets no suggestion.
+    var suggested = Suggestion.Suggest(Context, lang) is { } offer && (Seo.Alternates.Count == 0 || Seo.Alternates.ContainsKey(offer)) ? offer : null;
     var settings = Copy.Settings;
     var siteName = Onyx.Web.Content.SiteContent.SiteCopy.Localized(settings?.CompanyName) ?? T["Site.Name"].Value;
     var title = string.IsNullOrEmpty(Seo.Title) ? siteName : $"{Seo.Title} | {siteName}";
@@ -270,10 +272,11 @@
                     {
                         <li><a class="site-nav__link nav-tone-amber" href="@links.Insights" aria-current="@(current == "insights" ? "page" : null)"><span class="nav-icon nav-icon--amber" aria-hidden="true"><partial name="_Icon" model='"bulb"' /></span><span>@Copy["Public.Nav.Insights"]</span></a></li>
                     }
-                    @if (links.Contact is not null)
+                    @if (links.Portfolio is not null)
                     {
-                        <li><a class="site-nav__link nav-tone-coral" href="@links.Contact" aria-current="@(current == "contact" ? "page" : null)"><span class="nav-icon nav-icon--coral" aria-hidden="true"><partial name="_Icon" model='"chat"' /></span><span>@Copy["Public.Nav.Contact"]</span></a></li>
+                        <li><a class="site-nav__link nav-tone-green" href="@links.Portfolio" aria-current="@(current == "portfolio" ? "page" : null)"><span class="nav-icon nav-icon--green" aria-hidden="true"><partial name="_Icon" model='"camera"' /></span><span>@Copy["Public.Nav.Portfolio"]</span></a></li>
                     }
+                    @* No "Contact" link here: the header's call to action leads to the contact page and is marked current there. *@
                 </ul>
             </nav>
             <div class="site-header__tools">
@@ -298,7 +301,7 @@
                 }
                 @if (links.Contact is not null)
                 {
-                    <a class="button button--primary button--small button--arrow site-header__cta" href="@links.Contact"><span>@Copy["Public.Cta.Talk"]</span></a>
+                    <a class="button button--primary button--small button--arrow site-header__cta" href="@links.Contact" aria-current="@(current == "contact" ? "page" : null)"><span>@Copy["Public.Cta.Talk"]</span></a>
                 }
                 <details class="sheet" data-sheet>
                     <summary class="sheet__toggle" aria-label="@Copy["Public.Menu"]">
@@ -325,6 +328,10 @@
                             @if (links.Insights is not null)
                             {
                                 <a class="sheet__link" href="@links.Insights"><span class="nav-icon nav-icon--amber" aria-hidden="true"><partial name="_Icon" model='"bulb"' /></span><span>@Copy["Public.Nav.Insights"]</span></a>
+                            }
+                            @if (links.Portfolio is not null)
+                            {
+                                <a class="sheet__link" href="@links.Portfolio"><span class="nav-icon nav-icon--green" aria-hidden="true"><partial name="_Icon" model='"camera"' /></span><span>@Copy["Public.Nav.Portfolio"]</span></a>
                             }
                             @if (links.Contact is not null)
                             {
@@ -442,6 +449,10 @@
                         @if (links.Work is not null)
                         {
                             <li><a href="@links.Work">@Copy["Public.Nav.Work"]</a></li>
+                        }
+                        @if (links.Portfolio is not null)
+                        {
+                            <li><a href="@links.Portfolio">@Copy["Public.Nav.Portfolio"]</a></li>
                         }
                         @if (links.News is not null)
                         {

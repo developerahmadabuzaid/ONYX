@@ -2,6 +2,7 @@ using Onyx.Web.Content.SitePages;
 using Onyx.Web.Leads;
 using Onyx.Web.Localization;
 using NewsPages = Onyx.Web.News.NewsPages;
+using PortfolioRoutes = Onyx.Web.Portfolio.PortfolioPages;
 using SearchPages = Onyx.Web.Search.SearchPages;
 
 namespace Onyx.Web.Content;
@@ -21,6 +22,7 @@ public sealed record SiteLinks(
     string? StartProject,
     string? BookConsultation,
     string? Search,
+    string? Portfolio,
     SitePageCatalog Catalog,
     string LanguageCode)
 {
@@ -40,6 +42,7 @@ public sealed record SiteLinks(
             routes.PathFor(LeadPages.StartProject, languageCode),
             routes.PathFor(LeadPages.BookConsultation, languageCode),
             routes.PathFor(SearchPages.Search, languageCode),
+            routes.PathFor(PortfolioRoutes.Portfolio, languageCode),
             catalog,
             languageCode);
     }

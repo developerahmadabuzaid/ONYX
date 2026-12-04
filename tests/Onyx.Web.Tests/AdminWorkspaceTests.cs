@@ -58,16 +58,16 @@ public sealed class AdminWorkspaceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task The_theme_preference_is_applied_on_the_server()
+    public async Task The_theme_preference_is_applied_on_the_server_and_light_is_the_default()
     {
         await SignInAsync(Permissions.Delivery.Access);
         _factory.Api.On(HttpMethod.Get, "api/v1/admin/delivery/analytics", _ => FakeOnyxApi.Json(Analytics(1, 1, 1)));
 
         var plain = await _browser.GetHtmlAsync("/admin/delivery");
         Assert.Contains("data-surface=\"admin\"", plain, StringComparison.Ordinal);
-        Assert.Contains("data-theme=\"system\"", plain, StringComparison.Ordinal);
+        Assert.Contains("data-theme=\"light\"", plain, StringComparison.Ordinal);
 
-        foreach (var (value, expected) in new[] { ("dark", "data-theme=\"dark\""), ("light", "data-theme=\"light\""), ("<b>", "data-theme=\"system\"") })
+        foreach (var (value, expected) in new[] { ("dark", "data-theme=\"dark\""), ("light", "data-theme=\"light\""), ("<b>", "data-theme=\"light\"") })
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, "/admin/delivery");
             request.Headers.Add("Cookie", $"onyx-admin-theme={Uri.EscapeDataString(value)}");

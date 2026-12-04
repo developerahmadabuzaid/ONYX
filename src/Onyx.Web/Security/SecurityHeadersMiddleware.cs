@@ -15,6 +15,12 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next)
     public const string TurnstileItemKey = "Onyx.CspTurnstile";
     public const string AnalyticsItemKey = "Onyx.CspAnalytics";
 
+    /// <summary>Extra frame origins declared by <see cref="AllowsFramesAttribute"/> (code-declared, never from a request).</summary>
+    public const string FrameOriginsItemKey = "Onyx.CspFrameOrigins";
+
+    /// <summary>Set by <see cref="AllowsInlineStylesAttribute"/> for pages whose markup carries style attributes.</summary>
+    public const string InlineStylesItemKey = "Onyx.CspInlineStyles";
+
     public Task InvokeAsync(HttpContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
@@ -34,9 +40,13 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next)
             var analyticsScript = analytics ? " " + Analytics.AnalyticsTag.ScriptOrigin : string.Empty;
             var analyticsConnect = analytics ? " " + Analytics.AnalyticsTag.ConnectOrigins : string.Empty;
             var analyticsImages = analytics ? " " + Analytics.AnalyticsTag.ImageOrigins : string.Empty;
+
+            // Per-page allowances, each set by an attribute on the action that needs it and never by request data.
+            var frames = context.Items[FrameOriginsItemKey] is string[] extra ? string.Concat(extra.Select(origin => " " + origin)) : string.Empty;
+            var inlineStyles = context.Items.ContainsKey(InlineStylesItemKey) ? " 'unsafe-inline'" : string.Empty;
             headers.ContentSecurityPolicy =
-                $"default-src 'self'; script-src 'self' 'nonce-{nonce}'{turnstile}{analyticsScript}; style-src 'self'; img-src 'self' data:{analyticsImages}; font-src 'self'; " +
-                $"connect-src 'self'{turnstile}{analyticsConnect}; frame-src 'self'{turnstile}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
+                $"default-src 'self'; script-src 'self' 'nonce-{nonce}'{turnstile}{analyticsScript}; style-src 'self'{inlineStyles}; img-src 'self' data:{analyticsImages}; font-src 'self'; " +
+                $"connect-src 'self'{turnstile}{analyticsConnect}; frame-src 'self'{turnstile}{frames}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
             headers.XContentTypeOptions = "nosniff";
             headers.XFrameOptions = "DENY";
             headers["Permissions-Policy"] = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()";

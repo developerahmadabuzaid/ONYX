@@ -94,6 +94,7 @@ public static class ContentRouteSegments
 
         // SaaS products (Products.ProductRouteSegments) and customer pages (Customers.CustomerRouteSegments).
         "products", "المنتجات",
+        "portfolio", "الأعمال-الإبداعية",
         "sign-in", "create-account", "verify-email", "forgot-password", "reset-password", "sign-out", "account", "profile",
         "subscriptions", "subscribe", "invoices", "ai-demo",
         "تسجيل-الدخول", "إنشاء-حساب", "تأكيد-البريد", "نسيت-كلمة-المرور", "إعادة-تعيين-كلمة-المرور", "تسجيل-الخروج", "حسابي",

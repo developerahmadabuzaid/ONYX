@@ -2760,6 +2760,39 @@
   <data name="Public.Nav.Work" xml:space="preserve">
     <value>أعمالنا</value>
   </data>
+  <data name="Portfolio.Seo.Title" xml:space="preserve">
+    <value>الأعمال الإبداعية: إنتاج الفيديو والتصوير والتصميم</value>
+  </data>
+  <data name="Portfolio.Seo.Description" xml:space="preserve">
+    <value>أعمال أونيكس الإبداعية: تصوير وإنتاج فيديو إعلاني، وفيديوهات بالذكاء الاصطناعي، واختيار المودلز والمواهب، وهويات بصرية وتصاميم إعلانية وبروفايلات شركات. شاهد أعمالنا وتواصل معنا.</value>
+  </data>
+  <data name="Portfolio.Seo.OgTitle" xml:space="preserve">
+    <value>أونيكس للإنتاج الإبداعي — من الفكرة إلى الظهور</value>
+  </data>
+  <data name="Portfolio.Seo.OgImageAlt" xml:space="preserve">
+    <value>أونيكس — بورتفوليو الأعمال الإبداعية</value>
+  </data>
+  <data name="Portfolio.Offering.Video" xml:space="preserve">
+    <value>التصوير وإنتاج الفيديو</value>
+  </data>
+  <data name="Portfolio.Offering.Ideas" xml:space="preserve">
+    <value>الأفكار والسيناريوهات والمحتوى</value>
+  </data>
+  <data name="Portfolio.Offering.Talent" xml:space="preserve">
+    <value>توفير المودلز والمواهب</value>
+  </data>
+  <data name="Portfolio.Offering.Identity" xml:space="preserve">
+    <value>الهوية البصرية والتصميم</value>
+  </data>
+  <data name="Portfolio.Offering.Profiles" xml:space="preserve">
+    <value>بروفايلات الشركات والعروض</value>
+  </data>
+  <data name="Portfolio.Offering.AiVideo" xml:space="preserve">
+    <value>إنتاج الفيديو بالذكاء الاصطناعي</value>
+  </data>
+  <data name="Public.Nav.Portfolio" xml:space="preserve">
+    <value>الأعمال الإبداعية</value>
+  </data>
   <data name="Public.Nav.News" xml:space="preserve">
     <value>الأخبار</value>
   </data>
@@ -3154,6 +3187,15 @@
   </data>
   <data name="Home.Work.All" xml:space="preserve">
     <value>عرض جميع الأعمال</value>
+  </data>
+  <data name="Home.Work.Portfolio" xml:space="preserve">
+    <value>البورتفوليو الإبداعي</value>
+  </data>
+  <data name="Home.Hero.Portfolio" xml:space="preserve">
+    <value>شاهد أعمالنا الإبداعية</value>
+  </data>
+  <data name="Home.Work.Portfolio.Text" xml:space="preserve">
+    <value>فيديوهات وتصوير وإنتاج ومودلز وهويات وبروفايلات — أعمال أونيكس الإبداعية.</value>
   </data>
   <data name="Home.Cta.Title" xml:space="preserve">
     <value>هل لديك عملية يمكن للذكاء الاصطناعي تنفيذها بذكاء أكبر؟</value>
@@ -4114,7 +4156,7 @@
     <value>اطلب من مسؤول مساحة العمل إضافتك إلى مشروع.</value>
   </data>
   <data name="Delivery.Empty.NoProjectsTextAdmin" xml:space="preserve">
-    <value>أنشئ أول مشروع من النموذج أدناه، وستكون أول مسؤول عنه.</value>
+    <value>ابدأ بإنشاء أول مشروع، وستكون أول مسؤول عنه.</value>
   </data>
   <data name="Delivery.Empty.NoProjectsTitle" xml:space="preserve">
     <value>لا توجد مشاريع بعد</value>
@@ -4301,6 +4343,18 @@
   </data>
   <data name="Delivery.NewProject" xml:space="preserve">
     <value>مشروع جديد</value>
+  </data>
+  <data name="Delivery.NewProject.Section.Basics" xml:space="preserve">
+    <value>الأساسيات</value>
+  </data>
+  <data name="Delivery.NewProject.Section.Classification" xml:space="preserve">
+    <value>التصنيف والأولوية</value>
+  </data>
+  <data name="Delivery.NewProject.Section.Schedule" xml:space="preserve">
+    <value>الجدول والروابط</value>
+  </data>
+  <data name="Delivery.NewProject.KeyPreview" xml:space="preserve">
+    <value>أول بند:</value>
   </data>
   <data name="Delivery.NewProjectHint" xml:space="preserve">
     <value>يسبق المفتاح رقم كل بند (مثل AI-1)، ويتكون من 2 إلى 10 أحرف أو أرقام تبدأ بحرف، ولا يمكن تغييره لاحقاً.</value>

@@ -50,6 +50,7 @@ public static class WebServiceCollectionExtensions
 
             routes.Register(Search.SearchPages.Route);
             routes.Register(News.NewsPages.Route);
+            routes.Register(Portfolio.PortfolioPages.Route);
             foreach (var route in Customers.CustomerPages.Routes)
             {
                 routes.Register(route);
@@ -151,6 +152,7 @@ public static class WebServiceCollectionExtensions
             .Validate(options => AnalyticsOptions.IsValidMeasurementId(options.Ga4MeasurementId), "Analytics:Ga4MeasurementId must look like G-XXXXXXXX (or be empty).")
             .ValidateOnStart();
         services.AddOptions<DataProtectionSettings>().Bind(configuration.GetSection(DataProtectionSettings.SectionName)).ValidateDataAnnotations().ValidateOnStart();
+        services.AddOptions<PortfolioOptions>().Bind(configuration.GetSection(PortfolioOptions.SectionName)).ValidateDataAnnotations().ValidateOnStart();
         services.AddOptions<WebLocalizationOptions>().Bind(configuration.GetSection(WebLocalizationOptions.SectionName)).ValidateOnStart();
         services.AddOptions<ForwardedHeadersSettings>()
             .Bind(configuration.GetSection(ForwardedHeadersSettings.SectionName))
@@ -164,6 +166,7 @@ public static class WebServiceCollectionExtensions
         services.AddSingleton<IValidateOptions<OnyxApiOptions>>(provider => provider.GetRequiredService<WebOptionsValidator>());
         services.AddSingleton<IValidateOptions<SiteOptions>>(provider => provider.GetRequiredService<WebOptionsValidator>());
         services.AddSingleton<IValidateOptions<WebLocalizationOptions>>(provider => provider.GetRequiredService<WebOptionsValidator>());
+        services.AddSingleton<IValidateOptions<PortfolioOptions>>(provider => provider.GetRequiredService<WebOptionsValidator>());
     }
 
     private static void AddBffAuthentication(IServiceCollection services)

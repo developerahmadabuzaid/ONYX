@@ -11,7 +11,7 @@
         : Model.Projects.Where(project => project.Status == status).ToList();
     var rtl = DeliveryFormat.IsRtl;
 }
-<header class="ws-head">
+<header class="ws-head ws-head--hero">
     <div class="ws-head__text">
         <p class="ws-eyebrow">@T["Nav.Group.Delivery"]</p>
         <h1>@T["Nav.DeliveryProjects"]</h1>
@@ -28,11 +28,11 @@
 <partial name="_CmsMessages" />
 
 <nav class="chips" aria-label="@T["Delivery.Field.ProjectStatus"]">
-    <a class="chip@(string.IsNullOrEmpty(status) ? " is-active" : string.Empty)" asp-action="Projects" aria-current="@(string.IsNullOrEmpty(status) ? "true" : null)">@T["Delivery.Projects.Open"]</a>
+    <a class="chip chip--tone tone-teal@(string.IsNullOrEmpty(status) ? " is-active" : string.Empty)" asp-action="Projects" aria-current="@(string.IsNullOrEmpty(status) ? "true" : null)">@T["Delivery.Projects.Open"]</a>
     @foreach (var value in DeliveryDisplay.ProjectStatuses)
     {
         var count = Model.Projects.Count(project => project.Status == value);
-        <a class="chip@(status == value ? " is-active" : string.Empty)" asp-action="Projects" asp-route-status="@value" aria-current="@(status == value ? "true" : null)">@DeliveryDisplay.Value(T, "ProjectStatus", value) <span class="chip__count" dir="ltr">@count</span></a>
+        <a class="chip chip--tone tone-@StatusTone(value)@(status == value ? " is-active" : string.Empty)" asp-action="Projects" asp-route-status="@value" aria-current="@(status == value ? "true" : null)">@DeliveryDisplay.Value(T, "ProjectStatus", value) <span class="chip__count" dir="ltr">@count</span></a>
     }
 </nav>
 
@@ -50,9 +50,9 @@ else
         @foreach (var project in shown)
         {
             var percent = DeliveryDisplay.Percent(project.DoneIssues, project.TotalIssues);
-            <li class="pcard">
+            <li class="pcard tone-@DeliveryFormat.Tone(project.Id)">
                 <div class="pcard__head">
-                    <span class="pcard__badge tone-@DeliveryFormat.Tone(project.Id)" aria-hidden="true" dir="ltr">@project.Key[..Math.Min(2, project.Key.Length)]</span>
+                    <span class="pcard__badge" aria-hidden="true" dir="ltr">@project.Key[..Math.Min(2, project.Key.Length)]</span>
                     <div class="pcard__title">
                         <a class="pcard__name" asp-action="Project" asp-route-id="@project.Id" dir="auto">@project.Name</a>
                         <span class="d-key" dir="ltr">@project.Key</span>
@@ -92,14 +92,119 @@ else
 
 @if (Model.CanCreate)
 {
-    <details class="d-panel d-panel--form" id="new-project" open="@(Model.Projects.Count == 0)">
-        <summary><h2 id="d-new-project"><partial name="_AdminIcon" model='"plus"' /> @T["Delivery.NewProject"]</h2></summary>
-        <p class="hint">@T["Delivery.NewProjectHint"]</p>
-        <form method="post" asp-action="CreateProject" class="d-form">
-            <label>@T["Delivery.Field.Key"] <input name="Key" required maxlength="10" pattern="[A-Za-z][A-Za-z0-9]{1,9}" dir="ltr" autocomplete="off" class="d-input-key"></label>
-            <label>@T["Delivery.Field.Name"] <input name="Name" required maxlength="120" dir="auto"></label>
-            <partial name="_ProjectFields" model='new ProjectForm { Type = "Software", Classification = "Internal", Status = "Active", Priority = "Medium" }' />
-            <button type="submit" class="btn btn--primary">@T["Delivery.CreateProject"]</button>
+    @* Opens as a modal dialog (admin.js). Without script, the #new-project links still show it in place through :target. *@
+    <dialog class="fdialog" id="new-project" data-form-dialog aria-labelledby="d-new-project">
+        <form method="post" asp-action="CreateProject" class="fdialog__form">
+            <header class="fdialog__head">
+                <span class="fdialog__icon" aria-hidden="true"><partial name="_AdminIcon" model='"folder"' /></span>
+                <div class="fdialog__title">
+                    <h2 id="d-new-project">@T["Delivery.NewProject"]</h2>
+                    <p class="hint">@T["Delivery.NewProjectHint"]</p>
+                </div>
+                <a class="fdialog__close" href="#" data-dialog-close aria-label="@T["Delivery.Cancel"]"><partial name="_AdminIcon" model='"close"' /></a>
+            </header>
+            <div class="fdialog__body">
+                <fieldset class="fsection tone-teal">
+                    <legend class="fsection__title"><span class="fsection__icon" aria-hidden="true"><partial name="_AdminIcon" model='"key"' /></span>@T["Delivery.NewProject.Section.Basics"]</legend>
+                    <div class="fgrid">
+                        <label class="field">
+                            <span class="field__label">@T["Delivery.Field.Key"]</span>
+                            <span class="field__key">
+                                <input name="Key" required maxlength="10" pattern="[A-Za-z][A-Za-z0-9]{1,9}" dir="ltr" autocomplete="off" class="d-input-key" placeholder="CRM" autofocus data-key-input aria-describedby="new-project-key-preview">
+                                <span class="field__preview" id="new-project-key-preview" data-key-preview hidden>@T["Delivery.NewProject.KeyPreview"] <b dir="ltr" data-key-preview-value></b></span>
+                            </span>
+                        </label>
+                        <label class="field field--wide2">
+                            <span class="field__label">@T["Delivery.Field.Name"]</span>
+                            <input name="Name" required maxlength="120" dir="auto">
+                        </label>
+                        <label class="field field--full">
+                            <span class="field__label">@T["Delivery.Field.Description"]</span>
+                            <textarea name="Description" rows="3" maxlength="4000" dir="auto"></textarea>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="fsection tone-violet">
+                    <legend class="fsection__title"><span class="fsection__icon" aria-hidden="true"><partial name="_AdminIcon" model='"layers"' /></span>@T["Delivery.NewProject.Section.Classification"]</legend>
+                    <div class="fgrid">
+                        <label class="field">
+                            <span class="field__label">@T["Delivery.Field.ProjectType"]</span>
+                            <select name="Type">
+                                @foreach (var value in DeliveryDisplay.ProjectTypes)
+                                {
+                                    <option value="@value" selected="@(value == "Software")">@T["Delivery.ProjectType." + value]</option>
+                                }
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span class="field__label">@T["Delivery.Field.ProjectStatus"]</span>
+                            <select name="Status">
+                                @foreach (var value in DeliveryDisplay.ProjectStatuses.Where(value => value != "Archived"))
+                                {
+                                    <option value="@value" selected="@(value == "Active")">@T["Delivery.ProjectStatus." + value]</option>
+                                }
+                            </select>
+                        </label>
+                        <fieldset class="field field--choices">
+                            <legend class="field__label">@T["Delivery.Field.Classification"]</legend>
+                            <div class="pills">
+                                @foreach (var value in DeliveryDisplay.Classifications)
+                                {
+                                    <label class="pill"><input type="radio" name="Classification" value="@value" checked="@(value == "Internal")"><span>@T["Delivery.Classification." + value]</span></label>
+                                }
+                            </div>
+                        </fieldset>
+                        <label class="field field--full" data-show-when="Classification=Client">
+                            <span class="field__label">@T["Delivery.Field.ClientName"]</span>
+                            <input name="ClientName" maxlength="120" dir="auto" aria-describedby="new-project-client-hint">
+                            <span class="field__hint" id="new-project-client-hint">@T["Delivery.ClientNameHint"]</span>
+                        </label>
+                        <fieldset class="field field--full field--choices">
+                            <legend class="field__label">@T["Delivery.Field.Priority"]</legend>
+                            <div class="pills">
+                                @foreach (var value in DeliveryDisplay.Priorities)
+                                {
+                                    <label class="pill pill--@value.ToLowerInvariant()"><input type="radio" name="Priority" value="@value" checked="@(value == "Medium")"><span>@T["Delivery.Priority." + value]</span></label>
+                                }
+                            </div>
+                        </fieldset>
+                    </div>
+                </fieldset>
+
+                <fieldset class="fsection tone-sky">
+                    <legend class="fsection__title"><span class="fsection__icon" aria-hidden="true"><partial name="_AdminIcon" model='"calendar"' /></span>@T["Delivery.NewProject.Section.Schedule"]</legend>
+                    <div class="fgrid">
+                        <label class="field">
+                            <span class="field__label">@T["Delivery.Field.StartDate"]</span>
+                            <input type="date" name="StartDate">
+                        </label>
+                        <label class="field">
+                            <span class="field__label">@T["Delivery.Field.TargetDate"]</span>
+                            <input type="date" name="TargetDate">
+                        </label>
+                        <label class="field">
+                            <span class="field__label">@T["Delivery.Field.RepositoryUrl"]</span>
+                            <input type="url" name="RepositoryUrl" maxlength="500" dir="ltr" placeholder="https://">
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+            <footer class="fdialog__foot">
+                <a class="btn" href="#" data-dialog-close>@T["Delivery.Cancel"]</a>
+                <button type="submit" class="btn btn--primary"><partial name="_AdminIcon" model='"plus"' />@T["Delivery.CreateProject"]</button>
+            </footer>
         </form>
-    </details>
+    </dialog>
+}
+
+@functions {
+    private static string StatusTone(string status) => status switch
+    {
+        "Planned" => "violet",
+        "Active" => "sky",
+        "OnHold" => "amber",
+        "Completed" => "green",
+        _ => "slate",
+    };
 }

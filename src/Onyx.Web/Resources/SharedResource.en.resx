@@ -2760,6 +2760,39 @@
   <data name="Public.Nav.Work" xml:space="preserve">
     <value>Work</value>
   </data>
+  <data name="Portfolio.Seo.Title" xml:space="preserve">
+    <value>Creative work: video production, photography and design</value>
+  </data>
+  <data name="Portfolio.Seo.Description" xml:space="preserve">
+    <value>Onyx creative work: advertising photography and video, AI-generated video, model and talent casting, visual identities, campaign design and company profiles. See our work and get in touch.</value>
+  </data>
+  <data name="Portfolio.Seo.OgTitle" xml:space="preserve">
+    <value>Onyx creative production — from idea to launch</value>
+  </data>
+  <data name="Portfolio.Seo.OgImageAlt" xml:space="preserve">
+    <value>Onyx — creative portfolio</value>
+  </data>
+  <data name="Portfolio.Offering.Video" xml:space="preserve">
+    <value>Photography and video production</value>
+  </data>
+  <data name="Portfolio.Offering.Ideas" xml:space="preserve">
+    <value>Ideas, scripts and content</value>
+  </data>
+  <data name="Portfolio.Offering.Talent" xml:space="preserve">
+    <value>Models and talent</value>
+  </data>
+  <data name="Portfolio.Offering.Identity" xml:space="preserve">
+    <value>Visual identity and design</value>
+  </data>
+  <data name="Portfolio.Offering.Profiles" xml:space="preserve">
+    <value>Company profiles and presentations</value>
+  </data>
+  <data name="Portfolio.Offering.AiVideo" xml:space="preserve">
+    <value>AI video production</value>
+  </data>
+  <data name="Public.Nav.Portfolio" xml:space="preserve">
+    <value>Creative portfolio</value>
+  </data>
   <data name="Public.Nav.News" xml:space="preserve">
     <value>News</value>
   </data>
@@ -3154,6 +3187,15 @@ for growing businesses</value>
   </data>
   <data name="Home.Work.All" xml:space="preserve">
     <value>View all work</value>
+  </data>
+  <data name="Home.Work.Portfolio" xml:space="preserve">
+    <value>Creative portfolio</value>
+  </data>
+  <data name="Home.Hero.Portfolio" xml:space="preserve">
+    <value>See our creative work</value>
+  </data>
+  <data name="Home.Work.Portfolio.Text" xml:space="preserve">
+    <value>Video production, photography, AI films, models, brand identities and company profiles.</value>
   </data>
   <data name="Home.Cta.Title" xml:space="preserve">
     <value>Have a process AI could run smarter?</value>
@@ -4114,7 +4156,7 @@ for growing businesses</value>
     <value>Ask a workspace administrator to add you to a project.</value>
   </data>
   <data name="Delivery.Empty.NoProjectsTextAdmin" xml:space="preserve">
-    <value>Create the first project below. You will be its first admin.</value>
+    <value>Start by creating the first project. You will be its first admin.</value>
   </data>
   <data name="Delivery.Empty.NoProjectsTitle" xml:space="preserve">
     <value>No projects yet</value>
@@ -4301,6 +4343,18 @@ for growing businesses</value>
   </data>
   <data name="Delivery.NewProject" xml:space="preserve">
     <value>New project</value>
+  </data>
+  <data name="Delivery.NewProject.Section.Basics" xml:space="preserve">
+    <value>Basics</value>
+  </data>
+  <data name="Delivery.NewProject.Section.Classification" xml:space="preserve">
+    <value>Classification and priority</value>
+  </data>
+  <data name="Delivery.NewProject.Section.Schedule" xml:space="preserve">
+    <value>Schedule and links</value>
+  </data>
+  <data name="Delivery.NewProject.KeyPreview" xml:space="preserve">
+    <value>First issue:</value>
   </data>
   <data name="Delivery.NewProjectHint" xml:space="preserve">
     <value>The key prefixes every issue (for example AI-1). It is 2–10 letters or digits, starts with a letter and cannot change later.</value>

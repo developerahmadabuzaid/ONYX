@@ -31,7 +31,7 @@ the public site changes.
 | Attachments | Images, PDF and UTF-8 text/CSV up to 10 MB, typed from the bytes, images stripped of metadata, stored under random keys and served only as downloads after the access check; uploader or project admin removes |
 | Time tracking | Work logs (1 min–24 h per entry, not in the future) with the total against the estimate; Contributor+ logs, the author or a project admin removes |
 | Issue list | Bulk assign / priority / add label / delete (each issue checked and saved on its own), column chooser, assignee filter, saved filters (private, up to 30 per person) |
-| Shell | Command palette (Ctrl/⌘+K: pages, actions, issue search), "New" menu, light/dark/system theme, confirmation dialogs, toast notices |
+| Shell | Command palette (Ctrl/⌘+K: pages, actions, issue search), "New" menu, light theme by default with an optional dark theme, confirmation dialogs, toast notices |
 
 ### Analytics rules
 

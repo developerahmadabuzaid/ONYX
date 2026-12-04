@@ -228,52 +228,10 @@
 
 /* ---- Admin dark theme ----------------------------------------------------------------------
    Owner decision 2026-11-25: the Admin may switch to a dark theme (the public site stays light). It
-   applies only under html[data-surface="admin"]: chosen explicitly (data-theme="dark"), or following the
-   system when nothing was chosen. Measured on the dark canvas (WCAG 2.2 AA): ink 15.0:1, ink-2 11.1:1,
+   applies only under html[data-surface="admin"] when chosen explicitly (data-theme="dark"); light is the
+   default (owner decision 2026-11-26), whatever the device setting. Measured on the dark canvas (WCAG 2.2 AA): ink 15.0:1, ink-2 11.1:1,
    muted 7.8:1, ink-soft 7.1:1 on --paper; every -2 text step at least 8.0:1 on --paper and 7.2:1 on its
    own -soft tint; the teal focus ring 10.0:1. White text keeps the --solid-* fills and --grad-cta. */
-@media (prefers-color-scheme: dark) {
-    html[data-surface="admin"]:not([data-theme="light"]) {
-        --paper: #111a26;
-        --paper-2: #0b121c;
-        --paper-3: #172232;
-        --paper-warm: #1a1812;
-        --mist: #172232;
-        --haze: #111a26;
-        --ink: #e8eef6;
-        --ink-2: #c5cfdb;
-        --ink-soft: #9aa6b5;
-        --muted: #a3aebd;
-        --line: #233144;
-        --line-strong: #3a4c64;
-        --line-bright: #1a2636;
-        --teal: #14d3c4;     --teal-2: #4fd8cb;   --teal-3: #7ee6dc;   --teal-soft: #0f2e2f;   --teal-tint: #0f2426;  --teal-tint-2: #0e1d22;
-        --sky: #4aa8ff;      --sky-2: #6cb8ff;    --sky-3: #8cc8ff;    --sky-soft: #13263d;    --sky-tint: #111f31;
-        --green: #2ec486;    --green-2: #5fd6a3;  --green-soft: #10291f;   --green-tint: #0f221b;
-        --amber: #f5a524;    --amber-2: #fbbf5a;  --amber-soft: #2b2112;   --amber-tint: #221b10;
-        --violet: #9b7bff;   --violet-2: #b9a2ff; --violet-soft: #221b3d;  --violet-tint: #1b1631;
-        --rose: #f06a8b;     --rose-2: #ff8fab;   --rose-soft: #2e1620;
-        --coral: #ff8a7e;    --coral-2: #ff9fb8;  --coral-soft: #2f1a1d;   --coral-tint: #24161a;
-        --sun: #ffd04f;      --sun-2: #ffd77a;    --sun-soft: #2a2410;     --sun-tint: #221d0e;
-        --lilac: #b9a2ff;    --lilac-2: #c8b6ff;
-        --state-error: #ff8fab;   --state-error-soft: #2e1620;
-        --state-success: #5fd6a3; --state-success-soft: #10291f;
-        --state-warning: #fbbf5a; --state-warning-soft: #2b2112;
-        --state-info: #8cc8ff;    --state-info-soft: #13263d;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
-        --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 36px -14px rgba(0, 0, 0, 0.55);
-        --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 30px 60px -20px rgba(0, 0, 0, 0.6);
-        --shadow-focus: 0 0 0 3px rgba(79, 216, 203, 0.35);
-        --grad-hero: linear-gradient(135deg, #0f2e2f 0%, #13263d 50%, #2b2112 100%);
-        --grad-rainbow-soft: linear-gradient(120deg, #0f2e2f 0%, #13263d 28%, #221b3d 52%, #2e1620 74%, #2a2410 100%);
-        --grad-cta-soft: linear-gradient(135deg, #0f2e2f 0%, #13263d 100%);
-        --grad-card: linear-gradient(180deg, #111a26 0%, #0e1621 100%);
-        --grad-card-warm: linear-gradient(180deg, #111a26 0%, #1a1812 100%);
-        --grad-panel: linear-gradient(180deg, #111a26 0%, #0f1722 100%);
-        color-scheme: dark;
-    }
-}
-
 html[data-surface="admin"][data-theme="dark"] {
     --paper: #111a26;
     --paper-2: #0b121c;

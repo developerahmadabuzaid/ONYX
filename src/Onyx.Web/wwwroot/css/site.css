@@ -2378,6 +2378,48 @@ summary.sheet__link { cursor: pointer; }
     .nav-icon { inline-size: 1.5rem; block-size: 1.5rem; }
     .nav-icon .icon { inline-size: 0.875rem; block-size: 0.875rem; }
 }
+/* Navigation track (2026-12-04): the links sit in one soft inset track and never wrap. The current page is a raised
+   white pill edged in its hue; hover is the hue's tint. Labels stay --ink / --ink-2, hues stay on graphics. */
+.nav-tone-green  { --tone: var(--green);  --tone-ink: var(--green-2);  --tone-soft: var(--green-soft);  --tone-tint: var(--green-tint); }
+.site-nav__list {
+    gap: 0.125rem; padding: 0.25rem;
+    border: 1px solid rgba(15, 40, 70, 0.07); border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 30, 50, 0.04);
+}
+.site-nav__link { white-space: nowrap; min-block-size: 2.25rem; padding-block: 0.1875rem; padding-inline: 0.1875rem 0.8125rem; }
+.site-nav__link[aria-current="page"], .mega__trigger.is-current {
+    background: var(--paper); border-color: color-mix(in srgb, var(--tone, var(--teal)) 38%, transparent);
+    box-shadow: 0 1px 2px rgba(15, 30, 50, 0.06), 0 8px 18px -12px color-mix(in srgb, var(--tone, var(--teal)) 80%, transparent);
+}
+.site-header__cta[aria-current="page"] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px color-mix(in srgb, var(--teal) 45%, transparent), 0 8px 20px -10px rgba(6, 101, 96, 0.55); }
+.site-header__tools .icon-button, .site-header .lang-button { box-shadow: 0 1px 2px rgba(15, 30, 50, 0.04); }
+
+/* Narrower desktops: the icon discs give way to a small dot in each link's hue, and the language button keeps only its globe
+   (its accessible name is on the link), so every link and the call to action stay on one row. */
+@media (max-width: 89.99rem) {
+    .site-nav .nav-icon { display: none; }
+    .site-nav__link { gap: 0.4375rem; padding-inline: 0.75rem 0.875rem; font-size: 0.8125rem; }
+    .site-nav__link::before {
+        content: ""; flex: none; inline-size: 0.4375rem; block-size: 0.4375rem; border-radius: 50%;
+        background: var(--tone, var(--teal)); opacity: 0.75; transition: transform var(--fast) var(--ease-out), opacity var(--fast);
+    }
+    .site-nav__link:hover::before, .site-nav__link[aria-current="page"]::before, .mega__trigger.is-current::before { opacity: 1; transform: scale(1.25); }
+}
+@media (max-width: 79.99rem) {
+    .site-header__tools > .lang-switch .lang-button { padding-inline: 0; inline-size: 2.375rem; justify-content: center; }
+    .site-header__tools > .lang-switch .lang-button span { display: none; }
+}
+/* The logo never gives way to the menu: on the narrowest desktops the spacing tightens instead. */
+.site-header .brand { min-inline-size: max-content; }
+.site-header .brand__logo { max-inline-size: none; }
+@media (max-width: 71.99rem) {
+    .site-header__inner { gap: 0.75rem; }
+    .site-nav__link { gap: 0.375rem; padding-inline: 0.5rem 0.625rem; }
+    .site-header__cta { padding-inline: 1rem; }
+}
+@media (forced-colors: active) { .site-nav__list { border-color: CanvasText; } .site-nav__link::before { background: CanvasText; } }
+
 @media (max-width: 63.99rem) {
     /* backdrop-filter would make the header the containing block of the fixed mobile sheet and squash it
        to the header's height, so small screens use a near-opaque panel without the blur. */
@@ -2930,3 +2972,156 @@ summary.sheet__link { cursor: pointer; }
     .lang-suggest__inner { flex-wrap: wrap; gap: 0.25rem 0.75rem; }
     .lang-suggest__icon { display: none; }
 }
+
+/* ------------------------------------------------------- Creative portfolio ---
+   /ar/الأعمال-الإبداعية is built from the site's own page hero, blocks, buttons and call-to-action band; these rules add only
+   its galleries. Works keep their natural proportions in a masonry of columns, every tile is a link (zoom or play) with a
+   visible focus ring, and repeating sets cycle the palette in DOM order. Hues stay on graphics; text uses --ink / -2 steps. */
+.pf-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); }
+.pf-accent { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pf-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 0.5rem; }
+.pf-pills a {
+    display: inline-flex; padding: 0.375rem 0.875rem; border: 1px solid var(--line); border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.72); font-size: 0.8125rem; color: var(--ink-2); text-decoration: none;
+    transition: border-color var(--fast), color var(--fast), background-color var(--fast);
+}
+.pf-pills a:hover { border-color: var(--teal-2); color: var(--teal-3); background: var(--teal-tint); }
+
+.pf-collage { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 0.875rem; block-size: clamp(22rem, 34vw, 30rem); }
+.pf-collage__main { grid-row: 1 / span 2; }
+.pf-collage .pf-tile img { block-size: 100%; object-fit: cover; }
+
+/* Tiles: a work you can open. */
+.pf-tile {
+    position: relative; display: block; overflow: hidden; isolation: isolate;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--haze); box-shadow: var(--shadow-sm);
+    transition: transform var(--base) var(--ease-out), box-shadow var(--base) var(--ease-out), border-color var(--base);
+}
+.pf-tile img { display: block; inline-size: 100%; block-size: auto; transition: transform 700ms var(--ease-out); }
+.pf-tile:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow-md); }
+.pf-tile:hover img { transform: scale(1.04); }
+.pf-tile:focus-visible { outline: 2px solid var(--teal-2); outline-offset: 3px; }
+.pf-tile__zoom {
+    position: absolute; inset-block-start: 0.625rem; inset-inline-end: 0.625rem; display: grid; place-items: center;
+    inline-size: 2.25rem; block-size: 2.25rem; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.92); color: var(--teal-2);
+    box-shadow: var(--shadow-sm); opacity: 0; transform: scale(0.85); transition: opacity var(--fast), transform var(--fast) var(--ease-out);
+}
+.pf-tile__zoom svg { inline-size: 1.125rem; block-size: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.pf-tile:hover .pf-tile__zoom, .pf-tile:focus-visible .pf-tile__zoom { opacity: 1; transform: none; }
+.pf-tile--video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 19, 32, 0) 55%, rgba(11, 19, 32, 0.35)); pointer-events: none; }
+/* The play mark is a media control: it is never mirrored. */
+.pf-play {
+    position: absolute; inset: 0; z-index: 1; margin: auto; display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem;
+    border-radius: var(--radius-pill); background: var(--grad-cta); color: #fff;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.45), 0 12px 26px -10px rgba(6, 101, 96, 0.7); transition: transform var(--base) var(--ease-out);
+}
+.pf-play svg { inline-size: 1.375rem; block-size: 1.375rem; fill: currentColor; margin-left: 3px; }
+.pf-tile--video:hover .pf-play, .pf-tile--video:focus-visible .pf-play { transform: scale(1.08); }
+
+/* Galleries: a masonry of columns, so logos, posters and slides keep their shape. */
+.pf-gallery { columns: 3 15rem; column-gap: 1rem; }
+.pf-gallery__item { break-inside: avoid; margin-block-end: 1rem; }
+.pf-gallery--videos { columns: 4 11rem; }
+.pf-subtitle { display: flex; align-items: center; gap: 0.75rem; margin-block: 2.25rem 1rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.6; }
+.pf-subtitle::before { content: ""; flex: none; inline-size: 1.75rem; block-size: 3px; border-radius: var(--radius-pill); background: var(--grad-spectrum); }
+.block__head + .pf-subtitle { margin-block-start: 0; }
+
+/* Services: picture cards that jump to their section; each card's top edge takes the next hue. */
+.pf-services { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: 1rem; }
+.pf-services > li:nth-child(6n + 1) { --tone: var(--teal); }
+.pf-services > li:nth-child(6n + 2) { --tone: var(--sky); }
+.pf-services > li:nth-child(6n + 3) { --tone: var(--violet); }
+.pf-services > li:nth-child(6n + 4) { --tone: var(--amber); }
+.pf-services > li:nth-child(6n + 5) { --tone: var(--rose); }
+.pf-services > li:nth-child(6n + 6) { --tone: var(--green); }
+.pf-service {
+    display: flex; flex-direction: column; gap: 0.25rem; block-size: 100%; padding: 0.5rem 0.5rem 1.125rem;
+    border: 1px solid var(--line); border-block-start: 3px solid var(--tone, var(--teal)); border-radius: var(--radius);
+    background: var(--paper); box-shadow: var(--shadow-sm); color: inherit; text-decoration: none;
+    transition: transform var(--base) var(--ease-out), box-shadow var(--base) var(--ease-out);
+}
+.pf-service:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.pf-service:focus-visible { outline: 2px solid var(--teal-2); outline-offset: 3px; }
+.pf-service__media { display: block; aspect-ratio: 4 / 3; overflow: hidden; margin-block-end: 0.5rem; border-radius: var(--radius-sm); background: var(--haze); }
+.pf-service__media img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.pf-service:hover .pf-service__media img { transform: scale(1.05); }
+.pf-service__title { padding-inline: 0.5rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.55; }
+.pf-service__text { padding-inline: 0.5rem; font-size: 0.8125rem; line-height: 1.65; color: var(--muted); }
+
+/* Talents */
+.pf-talents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.pf-talent { aspect-ratio: 3 / 4; }
+.pf-talent img { block-size: 100%; object-fit: cover; }
+.pf-talent__label {
+    position: absolute; inset-inline: 0.75rem; inset-block-end: 0.75rem; display: flex; flex-direction: column; gap: 0.125rem;
+    padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.94); box-shadow: var(--shadow-sm);
+}
+.pf-talent__label b { font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
+.pf-talent__label small { font-size: 0.8125rem; color: var(--muted); }
+.pf-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1.5rem; }
+.pf-tags li { padding: 0.375rem 0.875rem; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--paper); font-size: 0.8125rem; color: var(--ink-2); }
+.pf-tags li::before { content: ""; display: inline-block; inline-size: 0.4375rem; block-size: 0.4375rem; margin-inline-end: 0.5rem; border-radius: 50%; background: var(--tone, var(--teal)); vertical-align: 0.1em; }
+
+/* Steps: six numbered cards, each in the next hue (the number uses the hue's text step on its soft tint). */
+.pf-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.pf-steps > li:nth-child(6n + 1), .pf-tags > li:nth-child(6n + 1), .pf-digital > li:nth-child(4n + 1) { --tone: var(--teal); --tone-soft: var(--teal-soft); --tone-ink: var(--teal-2); }
+.pf-steps > li:nth-child(6n + 2), .pf-tags > li:nth-child(6n + 2), .pf-digital > li:nth-child(4n + 2) { --tone: var(--sky); --tone-soft: var(--sky-soft); --tone-ink: var(--sky-3); }
+.pf-steps > li:nth-child(6n + 3), .pf-tags > li:nth-child(6n + 3), .pf-digital > li:nth-child(4n + 3) { --tone: var(--amber); --tone-soft: var(--amber-soft); --tone-ink: var(--amber-2); }
+.pf-steps > li:nth-child(6n + 4), .pf-tags > li:nth-child(6n + 4), .pf-digital > li:nth-child(4n + 4) { --tone: var(--violet); --tone-soft: var(--violet-soft); --tone-ink: var(--violet-2); }
+.pf-steps > li:nth-child(6n + 5), .pf-tags > li:nth-child(6n + 5) { --tone: var(--rose); --tone-soft: var(--rose-soft); --tone-ink: var(--rose-2); }
+.pf-steps > li:nth-child(6n + 6), .pf-tags > li:nth-child(6n + 6) { --tone: var(--green); --tone-soft: var(--green-soft); --tone-ink: var(--green-2); }
+.pf-step { padding: 1.25rem 1.25rem 1.375rem; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, var(--haze), var(--paper) 70%); }
+.pf-step__number {
+    display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; margin-block-end: 0.875rem; border-radius: var(--radius-pill);
+    background: var(--tone-soft); color: var(--tone-ink); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.pf-step__title { margin-block-end: 0.25rem; font-size: 1rem; font-weight: 600; line-height: 1.55; }
+.pf-step__text { font-size: 0.875rem; line-height: 1.7; color: var(--muted); }
+.pf-note {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-block-start: 1.5rem;
+    padding: 1.125rem 1.375rem; border: 1px solid var(--line); border-inline-start: 3px solid var(--amber); border-radius: var(--radius); background: var(--paper-warm);
+}
+.pf-note p { max-inline-size: 42rem; font-size: 0.9375rem; line-height: 1.8; color: var(--ink-2); }
+
+/* Call-to-action bands between sections. */
+.pf-band {
+    position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; overflow: hidden;
+    padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3.5vw, 2.5rem); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    background: var(--grad-cta-soft); box-shadow: var(--shadow-sm);
+}
+.pf-band::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 4px; background: var(--grad-spectrum); }
+.pf-band__text { display: flex; flex-direction: column; gap: 0.375rem; max-inline-size: 42rem; }
+.pf-band__title { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.5; letter-spacing: 0; }
+.pf-band p { color: var(--ink-2); line-height: 1.8; }
+
+/* Digital solutions */
+.pf-digital { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.pf-digital__item { display: flex; align-items: center; gap: 0.875rem; padding: 1.125rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-sm); font-weight: 600; }
+.pf-digital__icon { display: inline-grid; place-items: center; flex: none; inline-size: 2.75rem; block-size: 2.75rem; border-radius: var(--radius-pill); background: var(--tone-soft); color: var(--tone-ink); }
+.pf-digital__icon .icon { inline-size: 1.375rem; block-size: 1.375rem; }
+.pf-digital__more { margin-block-start: 1.25rem; }
+.pf-contact-number { color: var(--ink-2); }
+
+@media (max-width: 63.99rem) {
+    .pf-hero__inner { grid-template-columns: minmax(0, 1fr); }
+    .pf-collage { block-size: clamp(18rem, 60vw, 24rem); max-inline-size: 34rem; }
+    .pf-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 37.5rem) {
+    .pf-talents { grid-template-columns: minmax(0, 1fr); }
+    .pf-talent { aspect-ratio: 4 / 3; }
+    .pf-talent img { object-position: center 25%; }
+    .pf-steps { grid-template-columns: minmax(0, 1fr); }
+    .pf-gallery, .pf-gallery--videos { columns: 2; column-gap: 0.75rem; }
+    .pf-gallery__item { margin-block-end: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pf-tile:hover, .pf-service:hover { transform: none; }
+    .pf-tile:hover img, .pf-service:hover .pf-service__media img { transform: none; }
+}
+@media (forced-colors: active) {
+    .pf-accent { background: none; color: CanvasText; }
+    .pf-play { background: ButtonText; color: ButtonFace; }
+    .pf-band::before, .pf-subtitle::before { background: CanvasText; }
+}
+@media print { .pf-play, .pf-tile__zoom { display: none; } }
