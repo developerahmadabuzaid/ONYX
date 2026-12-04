@@ -2,18 +2,25 @@
 @{
     var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 }
+@* A compact strip: one line and two equal choices. The per-category checkboxes sit behind "Settings"
+   (<details>, so it works without script); "necessary" is always on and cannot be unticked. *@
 <section class="consent" aria-labelledby="consent-title">
-    <h2 id="consent-title">@T["Consent.Title"]</h2>
-    <p>@T["Consent.Body"]</p>
-    <form method="post" action="/@lang/consent" asp-antiforgery="true">
+    <form method="post" action="/@lang/consent" asp-antiforgery="true" class="consent__form">
         <input type="hidden" name="returnUrl" value="@Model">
-        <fieldset>
-            <label><input type="checkbox" checked disabled> @T["Consent.Necessary"]</label>
-            <label><input type="checkbox" name="analytics" value="true"> @T["Consent.Analytics"]</label>
-            <label><input type="checkbox" name="marketing" value="true"> @T["Consent.Marketing"]</label>
-        </fieldset>
-        <button type="submit" name="choice" value="accept-all">@T["Consent.AcceptAll"]</button>
-        <button type="submit" name="choice" value="reject-all">@T["Consent.RejectAll"]</button>
-        <button type="submit" name="choice" value="custom">@T["Consent.Save"]</button>
+        <p class="consent__text"><strong id="consent-title">@T["Consent.Title"]</strong> @T["Consent.Short"]</p>
+        <div class="consent__actions">
+            <button type="submit" name="choice" value="accept-all">@T["Consent.AcceptAll"]</button>
+            <button type="submit" name="choice" value="reject-all">@T["Consent.RejectAll"]</button>
+        </div>
+        <details class="consent__more">
+            <summary>@T["Consent.Settings"]</summary>
+            <fieldset>
+                <legend class="visually-hidden">@T["Consent.Title"]</legend>
+                <label><input type="checkbox" checked disabled> @T["Consent.Necessary"]</label>
+                <label><input type="checkbox" name="analytics" value="true"> @T["Consent.Analytics"]</label>
+                <label><input type="checkbox" name="marketing" value="true"> @T["Consent.Marketing"]</label>
+            </fieldset>
+            <button type="submit" name="choice" value="custom">@T["Consent.Save"]</button>
+        </details>
     </form>
 </section>

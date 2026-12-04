@@ -42,6 +42,12 @@
   <data name="Consent.Marketing" xml:space="preserve">
     <value>التسويق</value>
   </data>
+  <data name="Consent.Short" xml:space="preserve">
+    <value>نستخدم الضرورية منها لتشغيل الموقع، ولا نفعّل التحليلات أو التسويق إلا بموافقتك.</value>
+  </data>
+  <data name="Consent.Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
   <data name="Consent.AcceptAll" xml:space="preserve">
     <value>قبول الكل</value>
   </data>

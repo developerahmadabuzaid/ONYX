@@ -42,6 +42,12 @@
   <data name="Consent.Marketing" xml:space="preserve">
     <value>Marketing</value>
   </data>
+  <data name="Consent.Short" xml:space="preserve">
+    <value>We use the necessary ones to run the site; analytics and marketing only with your consent.</value>
+  </data>
+  <data name="Consent.Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
   <data name="Consent.AcceptAll" xml:space="preserve">
     <value>Accept all</value>
   </data>

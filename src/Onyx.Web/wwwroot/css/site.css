@@ -286,7 +286,7 @@
 }
 
 /* With the consent banner on screen it owns the bottom of the viewport, so the chat steps up to clear it. */
-body:has(.consent) .support-chat { --chat-bottom: 13rem; }
+body:has(.consent) .support-chat { --chat-bottom: 8.5rem; }
 @media (min-width: 48rem) {
     body:has(.consent) .support-chat { --chat-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem)); }
 }
@@ -1599,23 +1599,35 @@ main.page { max-inline-size: var(--max); margin-inline: auto; padding: clamp(2.5
 
 /* -------------------------------------------------------------- Consent ---
    Accept and reject carry equal weight. */
+
+/* Compact consent strip: one line, two equal choices, categories behind "Settings". */
 .consent {
-    position: fixed; inset-inline: 1rem; inset-block-end: 1rem; z-index: 60; max-inline-size: 34rem;
-    padding: 1.5rem; border: 1px solid var(--teal-soft); border-radius: var(--radius-lg);
-    background: var(--paper); box-shadow: var(--shadow-lg); font-size: 0.875rem;
+    position: fixed; inset-inline: 0.75rem; inset-block-end: max(0.75rem, env(safe-area-inset-bottom)); z-index: 60;
+    max-inline-size: 46rem; padding: 0.75rem 0.875rem; border: 1px solid var(--line); border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--paper) 96%, transparent); box-shadow: var(--shadow-lg); font-size: 0.8125rem;
 }
-.consent h2 { font-size: 1rem; margin-block-end: 0.5rem; }
-.consent p { color: var(--muted); }
-.consent fieldset { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 0.5rem 1.25rem; margin: 1rem 0; padding: 0; border: 0; }
-.consent label { display: inline-flex; align-items: center; gap: 0.5rem; }
-.consent input[type="checkbox"] { accent-color: var(--teal-2); inline-size: 1rem; block-size: 1rem; }
-.consent form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.consent__form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.875rem; }
+.consent__text { flex: 1 1 18rem; margin: 0; color: var(--muted); line-height: 1.5; }
+.consent__text strong { color: var(--ink); font-weight: 600; }
+.consent__actions { display: flex; gap: 0.375rem; }
 .consent button {
-    min-block-size: 2.5rem; padding-inline: 1.125rem; border: 1px solid var(--teal-2); border-radius: 999px;
-    background: var(--paper); color: var(--teal-2); font-size: 0.8125rem; font-weight: 500; cursor: pointer;
+    min-block-size: 2.25rem; padding-inline: 0.875rem; border: 1px solid var(--teal-2); border-radius: 999px;
+    background: var(--paper); color: var(--teal-2); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
     transition: background-color var(--fast), color var(--fast), border-color var(--fast);
 }
 .consent button:hover { background: var(--teal-soft); color: var(--teal-3); border-color: var(--teal-3); }
+.consent__more { flex-basis: auto; }
+.consent__more summary {
+    display: inline-flex; align-items: center; min-block-size: 2.25rem; color: var(--teal-2); font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none;
+}
+.consent__more summary::-webkit-details-marker { display: none; }
+.consent__more summary:focus-visible { outline: 2px solid var(--teal-2); outline-offset: 2px; border-radius: 4px; }
+.consent__more[open] { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.consent__more[open] summary { flex-basis: 100%; }
+.consent fieldset { display: flex; flex-wrap: wrap; gap: 0.375rem 1rem; margin: 0; padding: 0; border: 0; }
+.consent label { display: inline-flex; align-items: center; gap: 0.4rem; }
+.consent input[type="checkbox"] { accent-color: var(--teal-2); inline-size: 1rem; block-size: 1rem; }
 
 /* --------------------------------------------------------------- Reveal ---
    Applied only once site.js confirms IntersectionObserver and motion are available. */
@@ -1686,8 +1698,8 @@ main.page { max-inline-size: var(--max); margin-inline: auto; padding: clamp(2.5
     .security__item:not(:nth-child(3n + 1)) { border-inline-start: 0; }
     .security__item:nth-child(even) { border-inline-start: 1px solid var(--line); }
     .cta__visual { inline-size: 90vw; inset-block-end: -30%; opacity: 0.5; }
-    .consent { inset-inline: 0.75rem; inset-block-end: 0.75rem; padding: 1.25rem; }
-    .consent button { flex: 1 1 auto; }
+    .consent__actions { flex: 1 1 auto; }
+    .consent__actions button { flex: 1 1 0; }
 }
 
 @media (hover: none) {
