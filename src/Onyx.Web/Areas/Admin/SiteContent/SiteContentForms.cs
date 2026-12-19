@@ -168,6 +168,12 @@ public static class SiteContentForms
             .Select(row => new SiteSocialLink { Network = Value(form, Field("social", row, "network")).Trim(), Url = Value(form, Field("social", row, "url")).Trim() })
             .Where(link => link.Url.Length > 0)
             .ToList();
+        var whatsApp = new SiteWhatsAppChannel
+        {
+            Enabled = Values(form, "whatsappEnabled").Contains("true"),
+            Number = Blank(Value(form, "whatsappNumber")),
+            Message = Localized("whatsappMessage"),
+        };
         return new SiteSettingsContent
         {
             CompanyName = Localized("companyName"),
@@ -175,6 +181,7 @@ public static class SiteContentForms
             Phones = phones,
             Offices = offices,
             SocialLinks = social,
+            PortfolioWhatsApp = whatsApp.Enabled == true || whatsApp.Number is not null || whatsApp.Message.Count > 0 ? whatsApp : null,
         };
     }
 

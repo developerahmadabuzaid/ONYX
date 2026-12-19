@@ -1,13 +1,16 @@
 using System.Net;
+using System.Text.Json;
 using System.Xml.Linq;
 using Onyx.Contracts.Content;
+using Onyx.Contracts.SiteContent;
+using Onyx.Web.Content.SiteContent;
 using Onyx.Web.Tests.Infrastructure;
 
 namespace Onyx.Web.Tests;
 
 /// <summary>
 /// The creative portfolio page (<c>/ar/الأعمال-الإبداعية</c>, with the short campaign route <c>/portfolio</c>): rendered inside the
-/// site layout, with its own CSP allowances, a consent-derived tracking state and no WhatsApp before launch.
+/// site layout, with its own CSP allowances, a consent-derived tracking state, and the WhatsApp switch turned off.
 /// </summary>
 public sealed class PortfolioSiteTests : IAsyncLifetime
 {
@@ -19,6 +22,8 @@ public sealed class PortfolioSiteTests : IAsyncLifetime
 
     public ValueTask InitializeAsync()
     {
+        // The owner switch is on in appsettings.json; these tests cover the page with it off (the code default).
+        _factory.Settings["Portfolio:ShowWhatsApp"] = "false";
         _browser = _factory.CreateBrowser();
         return ValueTask.CompletedTask;
     }
@@ -62,13 +67,14 @@ public sealed class PortfolioSiteTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Page_sits_in_the_site_layout_with_its_menu_entry_marked_current()
+    public async Task Page_is_standalone_without_the_site_navigation_footer_or_chat_launcher()
     {
         var html = await _browser.GetHtmlAsync(ArabicPath);
 
-        Assert.Contains("class=\"site-header", html, StringComparison.Ordinal);
-        Assert.Contains("class=\"site-footer", html, StringComparison.Ordinal);
-        Assert.Contains($"href=\"{ArabicPath}\" aria-current=\"page\"", html, StringComparison.Ordinal);
+        // Standalone campaign page, like the portfolio PDF: no site header/menu, footer or chat bubble.
+        Assert.DoesNotContain("class=\"site-header", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("class=\"site-footer", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("class=\"support-chat\"", html, StringComparison.Ordinal);
         Assert.Contains("/css/site.css", html, StringComparison.Ordinal);
         Assert.Contains("/onyx-portfolio/css/onyx-portfolio.css", html, StringComparison.Ordinal);
         // Built from the site's own components, not a separate page design.
@@ -170,7 +176,7 @@ public sealed class PortfolioSiteTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task WhatsApp_ctas_stay_off_until_the_owner_enables_them()
+    public async Task WhatsApp_ctas_stay_off_when_the_owner_switch_is_off()
     {
         var html = await _browser.GetHtmlAsync(ArabicPath);
 
@@ -232,5 +238,68 @@ public sealed class PortfolioWhatsAppTests : IAsyncLifetime
         Assert.Contains($"{OnyxWebFactory.PublicBaseUrl}/onyx-portfolio/img/og-portfolio.jpg", html, StringComparison.Ordinal);
         Assert.Contains("966 50 414 5417", html, StringComparison.Ordinal);
         Assert.Contains("data-wa-number=\"966504145417\"", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"wa-float\"", html, StringComparison.Ordinal);
     }
+}
+
+/// <summary>The WhatsApp button on the portfolio page is controlled from Admin → Website settings.</summary>
+public sealed class PortfolioWhatsAppAdminControlTests : IAsyncLifetime
+{
+    private const string ArabicPath = "/ar/%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9";
+
+    private readonly OnyxWebFactory _factory = new();
+    private HttpClient _browser = null!;
+
+    public ValueTask InitializeAsync()
+    {
+        _browser = _factory.CreateBrowser();
+        return ValueTask.CompletedTask;
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        _browser.Dispose();
+        return _factory.DisposeAsync();
+    }
+
+    [Fact]
+    public async Task Published_settings_enable_the_button_with_the_admin_number_and_message()
+    {
+        PublishSettings(new SiteSettingsContent
+        {
+            PortfolioWhatsApp = new SiteWhatsAppChannel
+            {
+                Enabled = true,
+                Number = "966500000001",
+                Message = new Dictionary<string, string> { ["ar"] = "مرحباً، أود الاستفسار عن أعمالكم." },
+            },
+        });
+
+        var html = await _browser.GetHtmlAsync(ArabicPath);
+
+        Assert.DoesNotContain("no-wa", html, StringComparison.Ordinal);
+        Assert.Contains("wa.me/966500000001", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"wa-float\"", html, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Published_settings_turn_the_button_off_even_when_the_code_option_is_on()
+    {
+        _factory.Settings["Portfolio:ShowWhatsApp"] = "true";
+        _factory.Settings["Portfolio:WhatsAppNumber"] = "966504145417";
+        _factory.Settings["Portfolio:WhatsAppMessage"] = "مرحباً، أود الاستفسار عن أعمالكم.";
+        PublishSettings(new SiteSettingsContent { PortfolioWhatsApp = new SiteWhatsAppChannel { Enabled = false } });
+
+        var html = await _browser.GetHtmlAsync(ArabicPath);
+
+        Assert.Contains("onx-pf no-wa", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("wa.me", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("class=\"wa-float\"", html, StringComparison.Ordinal);
+    }
+
+    private void PublishSettings(SiteSettingsContent settings) =>
+        _factory.Api.On(HttpMethod.Get, "api/v1/site-content", _ => FakeOnyxApi.Json(new PublicSiteContentResponse(new Dictionary<string, string>
+        {
+            [SiteContentKeys.Settings] = JsonSerializer.Serialize(settings, SiteContentSnapshot.Json),
+        })));
 }

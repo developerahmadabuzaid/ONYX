@@ -1,5 +1,86 @@
-/* Creative portfolio: the video player and the image viewer (created by js/onyx-portfolio.js) and the optional WhatsApp float.
-   Everything else on the page is styled by the site itself (/css/site.css → "Creative portfolio"). */
+/* Creative portfolio: the standalone cover (mirrors the portfolio PDF), the video player and the image viewer
+   (created by js/onyx-portfolio.js) and the optional WhatsApp float. Everything else on the page is styled by the site
+   itself (/css/site.css → "Creative portfolio"). */
+
+/* ---------- standalone creative portfolio (mirrors the portfolio PDF) ---------- */
+body.standalone { background: #ececf1; }
+body.standalone .page-bg { display: none; }
+
+.onx-pf {
+    --paper: #ffffff;
+    --paper-2: #f3f3f7;
+    --paper-3: #e9e9ef;
+    --paper-warm: #f6f4fb;
+    --mist: #f0f0f5;
+    --haze: #f4f4f8;
+    --ink: #17172a;
+    --ink-2: #3c3c52;
+    --ink-soft: #6a6a80;
+    --muted: #5d5d73;
+    --line: #dcdce6;
+    --line-strong: #c5c5d4;
+    --line-bright: #e8e8ef;
+    --teal: #7b6cf0;
+    --teal-2: #5b4bd6;
+    --teal-3: #4a3bc0;
+    --teal-soft: #ece9ff;
+    --teal-tint: #f3f1ff;
+    --teal-tint-2: #f8f7ff;
+    --violet: #7b6cf0;
+    --violet-2: #5b4bd6;
+    --violet-soft: #ece9ff;
+    --violet-tint: #f3f1ff;
+    --grad-text: linear-gradient(135deg, #5b4bd6 0%, #8a7bf2 100%);
+    --grad-cta: linear-gradient(135deg, #5b4bd6 0%, #7b6cf0 100%);
+    --grad-cta-hover: linear-gradient(135deg, #4a3bc0 0%, #6a5be0 100%);
+    --grad-cta-soft: linear-gradient(135deg, #ece9ff 0%, #f3f1ff 100%);
+    --grad-spectrum: linear-gradient(90deg, #5b4bd6 0%, #8a7bf2 50%, #b3a9f0 100%);
+    --grad-hero: linear-gradient(135deg, #ececf1 0%, #e4e2f2 100%);
+    --grad-rainbow-soft: linear-gradient(120deg, #ececf1 0%, #e9e7f5 50%, #ececf1 100%);
+    --shadow-sm: 0 1px 2px rgba(23, 23, 42, .05), 0 4px 14px rgba(23, 23, 42, .06);
+    --shadow-md: 0 2px 6px rgba(23, 23, 42, .06), 0 18px 36px -14px rgba(60, 50, 140, .22);
+    background: #ececf1;
+    color: var(--ink);
+    overflow-x: clip;
+}
+.onx-pf .page-hero--service { background: transparent; border: 0; }
+.onx-pf .cta { background: transparent; border-block-start: 1px solid var(--line); }
+.onx-pf .pf-band { background: rgba(255, 255, 255, .62); }
+
+/* Cover: top bar, right-aligned heading, staggered collage, service pills. */
+.pf-cover { position: relative; overflow: clip; padding-block: clamp(1.25rem, 3vw, 2.25rem) clamp(2rem, 5vw, 3.5rem); }
+.pf-cover__inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: clamp(1.5rem, 3.5vw, 2.75rem); }
+.pf-ribbon { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 0; pointer-events: none; }
+.pf-top { direction: ltr; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.pf-top__label { font-size: clamp(.62rem, 1.1vw, .78rem); font-weight: 500; letter-spacing: .34em; color: #2a2a3d; text-transform: uppercase; }
+.pf-top__logo { display: inline-flex; flex: none; }
+.pf-top__logo img { inline-size: clamp(5.5rem, 10vw, 8.5rem); block-size: auto; }
+.pf-cover__copy { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(.5rem, 1.2vw, .9rem); text-align: start; }
+.pf-cover__eyebrow { font-size: clamp(.95rem, 1.6vw, 1.2rem); font-weight: 600; color: #6a5ae0; }
+.pf-cover__title { display: flex; flex-direction: column; font-size: clamp(2.5rem, 7.2vw, 5.6rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; color: #17172a; }
+:lang(ar) .pf-cover__title { line-height: 1.22; letter-spacing: 0; }
+.pf-cover__line { display: block; }
+.pf-cover__lead { max-inline-size: 34rem; margin-block-start: clamp(.25rem, .8vw, .6rem); font-size: clamp(.95rem, 1.5vw, 1.15rem); line-height: 1.95; color: #55556a; }
+
+.pf-collage { direction: ltr; display: grid; grid-template-columns: 1fr 1.08fr 1.1fr; gap: clamp(.5rem, 1.3vw, 1rem); align-items: start; }
+.pf-collage__col { display: flex; flex-direction: column; gap: clamp(.5rem, 1.3vw, 1rem); min-inline-size: 0; }
+.pf-collage__col--b { padding-block-start: clamp(1.25rem, 4.5vw, 3.5rem); }
+.pf-collage__col--c { padding-block-start: clamp(.5rem, 2vw, 1.5rem); }
+.pf-collage__item { border: 0; border-radius: clamp(.6rem, 1.4vw, 1rem); background: #dcdce6; box-shadow: 0 10px 26px -14px rgba(23, 23, 42, .35); }
+.pf-collage__item img { inline-size: 100%; block-size: auto; }
+.pf-cover .pf-tile--video::after { display: none; }
+.pf-cover .pf-play { opacity: 0; inline-size: 3rem; block-size: 3rem; transition: opacity var(--fast), transform var(--base) var(--ease-out); }
+.pf-cover .pf-tile--video:hover .pf-play, .pf-cover .pf-tile--video:focus-visible .pf-play { opacity: 1; }
+
+.pf-cover .pf-pills { justify-content: flex-start; gap: clamp(.4rem, .9vw, .65rem); margin-block-start: clamp(.25rem, 1vw, .75rem); }
+.pf-cover .pf-pills a { padding: clamp(.35rem, .7vw, .5rem) clamp(.75rem, 1.5vw, 1.1rem); border: 1px solid rgba(23, 23, 42, .12); background: rgba(255, 255, 255, .55); color: #2a2a3d; font-size: clamp(.72rem, 1.1vw, .875rem); }
+.pf-cover .pf-pills a:hover { border-color: #7b6cf0; color: #4a3bc0; background: #fff; }
+
+.pf-foot { padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 2.5vw, 2rem); border-block-start: 1.5px solid #1c1c2c; margin-block-start: clamp(2rem, 5vw, 4rem); }
+.pf-foot__row { direction: ltr; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.pf-foot__logo { display: inline-flex; }
+.pf-foot__logo img { inline-size: clamp(4.5rem, 8vw, 6.5rem); block-size: auto; }
+.pf-foot__text { font-size: clamp(.62rem, 1vw, .75rem); letter-spacing: .12em; color: #55556a; text-transform: uppercase; }
 
 /* ---------- floating WhatsApp (only rendered when Portfolio:ShowWhatsApp is on) ---------- */
 .onx-pf .wa-float { position: fixed; inset-inline-start: max(16px, env(safe-area-inset-left)); inset-block-end: max(16px, env(safe-area-inset-bottom)); z-index: 40;
@@ -9,6 +90,28 @@
 .onx-pf .wa-float.on { opacity: 1; transform: none; pointer-events: auto; }
 .onx-pf .wa-float svg { width: 30px; height: 30px; fill: #fff; }
 .onx-pf .wa-float:focus-visible { outline: 2px solid var(--teal-2, #0a7d76); outline-offset: 3px; }
+
+/* Desktop: the round button above. Phones: a full-width bar at the bottom (icon, two lines, "start" pill).
+   White text sits on deep green (#0f6b3a, 6.6:1); the bright #25d366 is used only for the icon disc. */
+.onx-pf .wa-float__text, .onx-pf .wa-float__go { display: none; }
+@media (max-width: 47.99rem) {
+  .onx-pf:has(.wa-float) { padding-block-end: calc(84px + env(safe-area-inset-bottom)); }
+  .onx-pf .wa-float {
+    inset-inline: max(12px, env(safe-area-inset-left)); inset-block-end: max(12px, env(safe-area-inset-bottom));
+    width: auto; height: auto; min-height: 62px; padding: 8px 8px; padding-inline-end: 8px; gap: 10px; border-radius: 999px;
+    justify-content: flex-start; text-decoration: none; color: #fff;
+    background: linear-gradient(135deg, #0f6b3a 0%, #0b5a31 100%);
+    box-shadow: 0 14px 30px rgba(11, 70, 38, .32), 0 0 0 1px rgba(255, 255, 255, .14) inset;
+  }
+  .onx-pf .wa-float__icon { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; }
+  .onx-pf .wa-float__icon svg { width: 26px; height: 26px; fill: #fff; }
+  .onx-pf .wa-float__text { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.35; }
+  .onx-pf .wa-float__text b { font-size: .95rem; font-weight: 700; }
+  .onx-pf .wa-float__text small { font-size: .78rem; color: rgba(255, 255, 255, .9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .onx-pf .wa-float__go { display: inline-flex; align-items: center; flex: none; padding: 10px 16px; border-radius: 999px; background: #fff; color: #0f6b3a; font-size: .85rem; font-weight: 700; }
+  /* Until the visitor answers the cookie strip, the bar sits just above it instead of under it. */
+  body:has(.consent) .onx-pf .wa-float { inset-block-end: calc(max(12px, env(safe-area-inset-bottom)) + 120px); }
+}
 
 /* ---------- viewers ---------- */
 .onx-modal { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center; flex-direction: column;

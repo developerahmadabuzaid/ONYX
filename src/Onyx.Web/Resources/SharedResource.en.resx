@@ -3743,6 +3743,27 @@ for growing businesses</value>
   <data name="SiteSettings.Url" xml:space="preserve">
     <value>Profile link</value>
   </data>
+  <data name="SiteSettings.PortfolioWhatsApp" xml:space="preserve">
+    <value>WhatsApp button on the creative portfolio page</value>
+  </data>
+  <data name="SiteSettings.PortfolioWhatsAppHint" xml:space="preserve">
+    <value>Controls the floating WhatsApp button and the contact buttons on the creative portfolio page. When off, the buttons go to the site's contact page.</value>
+  </data>
+  <data name="SiteSettings.WhatsAppEnabled" xml:space="preserve">
+    <value>Show the WhatsApp button on the page</value>
+  </data>
+  <data name="SiteSettings.WhatsAppNumber" xml:space="preserve">
+    <value>WhatsApp number</value>
+  </data>
+  <data name="SiteSettings.WhatsAppNumberHint" xml:space="preserve">
+    <value>International format, digits only with no + or spaces (example: 9665XXXXXXXX).</value>
+  </data>
+  <data name="SiteSettings.WhatsAppMessage" xml:space="preserve">
+    <value>Pre-filled message</value>
+  </data>
+  <data name="SiteSettings.WhatsAppMessageHint" xml:space="preserve">
+    <value>Shown already written in the WhatsApp chat. Required when the button is on.</value>
+  </data>
   <data name="Public.Support.TalkToUs" xml:space="preserve">Talk to us</data>
   <data name="Support.Hint" xml:space="preserve">Need help?</data>
   <data name="Support.Reply.Contact" xml:space="preserve">Leave us your details and a person from the team will contact you.</data>
@@ -5301,6 +5322,21 @@ for growing businesses</value>
   <data name="Commerce.Products.Empty" xml:space="preserve">
     <value>No products yet.</value>
   </data>
+  <data name="Commerce.Products.EmptyHint" xml:space="preserve">
+    <value>Products you create appear here. A product stays a draft until it is verified and published.</value>
+  </data>
+  <data name="Commerce.Products.CreateTitle" xml:space="preserve">
+    <value>Create a new product</value>
+  </data>
+  <data name="Commerce.Products.CreateHint" xml:space="preserve">
+    <value>Start with the internal key. Add the Arabic and English copy, plans and verification on the next page.</value>
+  </data>
+  <data name="Commerce.Products.KeyPlaceholder" xml:space="preserve">
+    <value>example-product</value>
+  </data>
+  <data name="Commerce.Products.ListTitle" xml:space="preserve">
+    <value>All products</value>
+  </data>
   <data name="Commerce.Product.Key" xml:space="preserve">
     <value>Internal key</value>
   </data>
@@ -5513,6 +5549,30 @@ for growing businesses</value>
   </data>
   <data name="Commerce.Invoices.Empty" xml:space="preserve">
     <value>No invoices.</value>
+  </data>
+  <data name="Commerce.Invoices.EmptyHint" xml:space="preserve">
+    <value>Create an invoice from a customer page. Invoices are issued manually.</value>
+  </data>
+  <data name="Commerce.Invoices.ListTitle" xml:space="preserve">
+    <value>All invoices</value>
+  </data>
+  <data name="Commerce.Customers.Intro" xml:space="preserve">
+    <value>Customer accounts on the site, their status and their open subscriptions.</value>
+  </data>
+  <data name="Commerce.Customers.ListTitle" xml:space="preserve">
+    <value>All customers</value>
+  </data>
+  <data name="Commerce.Customers.EmptyHint" xml:space="preserve">
+    <value>Customer accounts created on the site appear here.</value>
+  </data>
+  <data name="Commerce.Subscriptions.Intro" xml:space="preserve">
+    <value>Review customer subscription requests and decide whether to activate, reject or cancel them.</value>
+  </data>
+  <data name="Commerce.Subscriptions.ListTitle" xml:space="preserve">
+    <value>All subscriptions</value>
+  </data>
+  <data name="Commerce.Subscriptions.EmptyHint" xml:space="preserve">
+    <value>Subscription requests from customers appear here for review.</value>
   </data>
   <data name="Commerce.InvoiceStatus.Draft" xml:space="preserve">
     <value>Draft</value>

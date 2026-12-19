@@ -6,15 +6,34 @@
     ViewData["TitleKey"] = "Nav.CommerceInvoices";
     var canManage = ViewData["CanManage"] is true;
     var form = new InvoiceForm { CustomerId = Model.CustomerId, SubscriptionId = Model.SubscriptionId, Currency = Model.Currency, DueOn = Model.DueOn, Notes = Model.Notes, Lines = InvoiceLines.Format(Model.Lines), Version = Model.Version };
+    var statusClass = Model.Status switch
+    {
+        "Paid" => "status status--live",
+        "Issued" => "status status--info",
+        "Draft" => "status status--draft",
+        _ => "status status--default",
+    };
 }
-<div class="d-head">
-    <h1><span dir="ltr">@(Model.Number ?? T["Commerce.InvoiceStatus.Draft"].Value)</span> <span class="badge">@T["Commerce.InvoiceStatus." + Model.Status]</span></h1>
-    <a asp-action="Invoices">@T["Commerce.Back"]</a>
-</div>
+<header class="ws-head ws-head--hero">
+    <div class="ws-head__text">
+        <p class="ws-eyebrow">@T["Nav.Group.Commerce"]</p>
+        <h1><span dir="ltr">@(Model.Number ?? T["Commerce.InvoiceStatus.Draft"].Value)</span> <span class="@statusClass">@T["Commerce.InvoiceStatus." + Model.Status]</span></h1>
+    </div>
+    <div class="ws-head__tools">
+        <a class="btn btn--small" asp-action="Invoices">@T["Commerce.Back"]</a>
+    </div>
+</header>
 <partial name="_CmsMessages" />
-<section class="d-panel">
-    <p>@T["Commerce.Invoice.Customer"]: <a asp-action="Customer" asp-route-id="@Model.CustomerId" dir="auto">@Model.CustomerName</a> <span dir="ltr">@Model.CustomerEmail</span></p>
-    <p><strong dir="ltr">@Model.Total.ToString("N2", CultureInfo.InvariantCulture) @Model.Currency</strong> · @T["Customer.Invoice.Due"]: <span dir="ltr">@Model.DueOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</span></p>
+
+<section class="cp-card">
+    <dl class="d-facts">
+        <dt>@T["Commerce.Invoice.Customer"]</dt>
+        <dd><a asp-action="Customer" asp-route-id="@Model.CustomerId" dir="auto">@Model.CustomerName</a> <span class="muted" dir="ltr">@Model.CustomerEmail</span></dd>
+        <dt>@T["Customer.Invoice.Total"]</dt>
+        <dd dir="ltr"><strong>@Model.Total.ToString("N2", CultureInfo.InvariantCulture) @Model.Currency</strong></dd>
+        <dt>@T["Customer.Invoice.Due"]</dt>
+        <dd dir="ltr">@Model.DueOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</dd>
+    </dl>
     @if (Model.Status == "Draft" && canManage)
     {
         <form method="post" asp-action="UpdateInvoice" asp-route-id="@Model.Id" class="d-form">

@@ -6,12 +6,17 @@
     ViewData["TitleKey"] = "Nav.CommerceInvoices";
     var customer = ViewData["Customer"] as Onyx.Contracts.Commerce.AdminCustomerResponse;
 }
-<div class="d-head">
-    <h1>@T["Commerce.Invoice.New"]</h1>
-    <a asp-action="Customer" asp-route-id="@Model.CustomerId">@T["Commerce.Back"]</a>
-</div>
+<header class="ws-head ws-head--hero">
+    <div class="ws-head__text">
+        <p class="ws-eyebrow">@T["Nav.Group.Commerce"]</p>
+        <h1>@T["Commerce.Invoice.New"]</h1>
+    </div>
+    <div class="ws-head__tools">
+        <a class="btn btn--small" asp-action="Customer" asp-route-id="@Model.CustomerId">@T["Commerce.Back"]</a>
+    </div>
+</header>
 <partial name="_CmsMessages" />
-<form method="post" asp-action="CreateInvoice" class="d-form d-panel">
+<form method="post" asp-action="CreateInvoice" class="d-form cp-card">
     <input type="hidden" name="CustomerId" value="@Model.CustomerId">
     <p class="d-form__wide">@T["Commerce.Invoice.Customer"]: <strong dir="auto">@customer?.DisplayName</strong> <span dir="ltr">@customer?.Email</span></p>
     <partial name="_InvoiceFields" model="(Model, customer?.Subscriptions)" />

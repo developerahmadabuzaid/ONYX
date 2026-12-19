@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using Onyx.Web.Configuration;
 using Onyx.Web.Consent;
 using Onyx.Web.Content;
+using Onyx.Web.Content.SiteContent;
 using Onyx.Web.Leads;
 using Onyx.Web.Localization;
 using Onyx.Web.Portfolio;
@@ -14,8 +15,9 @@ namespace Onyx.Web.Controllers;
 
 /// <summary>
 /// The creative portfolio page (<c>/ar/الأعمال-الإبداعية</c>, and <c>/portfolio</c> for the campaign links that point at it).
-/// It renders inside the public layout (site header, menu, footer, consent banner and analytics tag), with its own scoped styles
-/// and script under <c>wwwroot/onyx-portfolio/</c>. SEO goes through <see cref="SeoContext"/> like every other page.
+/// It renders standalone (no site header, menu, footer or chat launcher) like the portfolio PDF, keeping the consent banner
+/// and analytics tag, with its own scoped styles and script under <c>wwwroot/onyx-portfolio/</c>. SEO goes through
+/// <see cref="SeoContext"/> like every other page.
 /// The video previews come from Google Drive, and the page markup carries style attributes, hence the two CSP allowances.
 /// Nothing here is editable through the CMS: it is a landing page owned by the marketing team as code.
 /// </summary>
@@ -28,7 +30,8 @@ public sealed class PortfolioController(
     SeoContext seo,
     IStringLocalizer<SharedResource> localizer,
     IOptions<SiteOptions> site,
-    IOptions<PortfolioOptions> portfolio) : Controller
+    IOptions<PortfolioOptions> portfolio,
+    SiteCopy copy) : Controller
 {
     public const string DriveOrigin = "https://drive.google.com";
 
@@ -83,8 +86,14 @@ public sealed class PortfolioController(
             [(localizer["Public.Nav.Home"].Value, $"/{lang}/"), (localizer["Public.Nav.Portfolio"].Value, path)],
             OfferingKeys.Select(key => localizer[key].Value).ToList());
 
+        // Admin → Website settings controls the WhatsApp button; the code-owned Portfolio options apply only when an editor
+        // has never saved that section.
         var options = portfolio.Value;
-        var showWhatsApp = options.ShowWhatsApp && options.WhatsAppNumber is { Length: >= 8 } && !string.IsNullOrWhiteSpace(options.WhatsAppMessage);
+        var configured = copy.Settings?.PortfolioWhatsApp;
+        var enabled = configured?.Enabled ?? options.ShowWhatsApp;
+        var number = configured?.Number?.Trim() is { Length: > 0 } configuredNumber ? configuredNumber : options.WhatsAppNumber ?? string.Empty;
+        var message = SiteCopy.Localized(configured?.Message) ?? options.WhatsAppMessage ?? string.Empty;
+        var showWhatsApp = enabled && number.Length is >= 8 and <= 15 && number.All(char.IsAsciiDigit) && !string.IsNullOrWhiteSpace(message);
         var contactHref = routes.PathFor(LeadPages.Contact, lang) ?? path;
         var origin = SitePaths.Absolute(site.Value.PublicBaseUrl, string.Empty);
         if (origin.Length == 0)
@@ -97,13 +106,15 @@ public sealed class PortfolioController(
         Response.Headers.Vary = "Cookie";
         ViewData["Nav"] = "portfolio";
         ViewData["PageClass"] = "portfolio-main";
+        // Standalone campaign page: no site navigation, footer or chat launcher (it mirrors the portfolio PDF).
+        ViewData["HideChrome"] = true;
 
         return View("~/Views/Portfolio/Index.cshtml", new PortfolioPageModel(
             CtaHref: showWhatsApp
-                ? "https://wa.me/" + options.WhatsAppNumber + "?text=" + Uri.EscapeDataString(options.WhatsAppMessage!)
+                ? "https://wa.me/" + number + "?text=" + Uri.EscapeDataString(message)
                 : contactHref,
-            WhatsAppNumber: showWhatsApp ? options.WhatsAppNumber! : string.Empty,
-            WhatsAppMessage: showWhatsApp ? options.WhatsAppMessage! : string.Empty,
+            WhatsAppNumber: showWhatsApp ? number : string.Empty,
+            WhatsAppMessage: showWhatsApp ? message : string.Empty,
             ShowWhatsApp: showWhatsApp,
             SiteHome: origin + "/",
             ConsentAnalytics: ConsentValue(consent.AnalyticsAllowed),

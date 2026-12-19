@@ -15,4 +15,7 @@ public sealed record SiteSettingsContent
     public IReadOnlyList<SiteOffice> Offices { get; init; } = [];
 
     public IReadOnlyList<SiteSocialLink> SocialLinks { get; init; } = [];
+
+    /// <summary>WhatsApp button on the creative portfolio page; null when no editor has configured it.</summary>
+    public SiteWhatsAppChannel? PortfolioWhatsApp { get; init; }
 }

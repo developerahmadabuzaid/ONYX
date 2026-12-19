@@ -4,13 +4,26 @@
 @{
     Layout = "_AdminLayout";
     ViewData["TitleKey"] = "Nav.CommerceCustomers";
+    var statusClass = Model.Status switch
+    {
+        "Active" => "status status--live",
+        "PendingVerification" => "status status--draft",
+        "Disabled" => "status status--warning",
+        _ => "status status--default",
+    };
 }
-<div class="d-head">
-    <h1 dir="auto">@Model.DisplayName <span class="badge">@T["Commerce.CustomerStatus." + Model.Status]</span></h1>
-    <a asp-action="Customers">@T["Commerce.Back"]</a>
-</div>
+<header class="ws-head ws-head--hero">
+    <div class="ws-head__text">
+        <p class="ws-eyebrow">@T["Nav.Group.Commerce"]</p>
+        <h1 dir="auto">@Model.DisplayName <span class="@statusClass">@T["Commerce.CustomerStatus." + Model.Status]</span></h1>
+    </div>
+    <div class="ws-head__tools">
+        <a class="btn btn--small" asp-action="Customers">@T["Commerce.Back"]</a>
+    </div>
+</header>
 <partial name="_CmsMessages" />
-<section class="d-panel">
+
+<section class="cp-card">
     <dl class="d-facts">
         <dt>@T["Form.Email"]</dt><dd dir="ltr">@Model.Email</dd>
         <dt>@T["Form.Company"]</dt><dd dir="auto">@(Model.Company ?? "—")</dd>
@@ -30,38 +43,67 @@
         <p class="hint">@T["Commerce.Customer.DisableHint"]</p>
     }
 </section>
-<section class="d-panel">
-    <h2>@T["Nav.CommerceSubscriptions"]</h2>
+
+<section class="cp-card">
+    <header class="cp-card__head">
+        <h2>@T["Nav.CommerceSubscriptions"]</h2>
+        <span class="d-count" dir="ltr">@Model.Subscriptions.Count</span>
+    </header>
     @if (Model.Subscriptions.Count == 0)
     {
         <p class="hint">@T["Commerce.Subscriptions.Empty"]</p>
     }
     else
     {
-        <ul>
+        <ul class="cp-rows">
             @foreach (var subscription in Model.Subscriptions)
             {
-                <li>@subscription.ProductName @(subscription.PlanName is null ? "" : "· " + subscription.PlanName) — <span class="badge">@T["Customer.Status." + subscription.Status]</span></li>
+                var subStatusClass = subscription.Status switch
+                {
+                    "Active" => "status status--live",
+                    "Trial" => "status status--info",
+                    "Requested" => "status status--draft",
+                    "Rejected" => "status status--warning",
+                    _ => "status status--default",
+                };
+                <li>
+                    <span>@subscription.ProductName @(subscription.PlanName is null ? "" : "· " + subscription.PlanName)</span>
+                    <span class="@subStatusClass">@T["Customer.Status." + subscription.Status]</span>
+                </li>
             }
         </ul>
     }
 </section>
-<section class="d-panel">
-    <h2>@T["Nav.CommerceInvoices"]</h2>
-    @if (ViewData["CanInvoice"] is true)
-    {
-        <p><a class="btn btn--primary" asp-action="NewInvoice" asp-route-customerId="@Model.Id">@T["Commerce.Invoice.New"]</a></p>
-    }
+
+<section class="cp-card">
+    <header class="cp-card__head">
+        <h2>@T["Nav.CommerceInvoices"]</h2>
+        @if (ViewData["CanInvoice"] is true)
+        {
+            <a class="btn btn--primary btn--small" asp-action="NewInvoice" asp-route-customerId="@Model.Id"><partial name="_AdminIcon" model='"plus"' />@T["Commerce.Invoice.New"]</a>
+        }
+    </header>
     @if (Model.Invoices.Count == 0)
     {
         <p class="hint">@T["Commerce.Invoices.Empty"]</p>
     }
     else
     {
-        <ul>
+        <ul class="cp-rows">
             @foreach (var invoice in Model.Invoices)
             {
-                <li><a asp-action="Invoice" asp-route-id="@invoice.Id" dir="ltr">@(invoice.Number ?? T["Commerce.InvoiceStatus.Draft"].Value)</a> — <bdi dir="ltr">@invoice.Total.ToString("N2", CultureInfo.InvariantCulture) @invoice.Currency</bdi> <span class="badge">@T["Commerce.InvoiceStatus." + invoice.Status]</span></li>
+                var invStatusClass = invoice.Status switch
+                {
+                    "Paid" => "status status--live",
+                    "Issued" => "status status--info",
+                    "Draft" => "status status--draft",
+                    _ => "status status--default",
+                };
+                <li>
+                    <a class="d-key" asp-action="Invoice" asp-route-id="@invoice.Id" dir="ltr">@(invoice.Number ?? T["Commerce.InvoiceStatus.Draft"].Value)</a>
+                    <bdi dir="ltr">@invoice.Total.ToString("N2", CultureInfo.InvariantCulture) @invoice.Currency</bdi>
+                    <span class="@invStatusClass">@T["Commerce.InvoiceStatus." + invoice.Status]</span>
+                </li>
             }
         </ul>
     }

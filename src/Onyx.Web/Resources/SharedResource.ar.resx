@@ -3743,6 +3743,27 @@
   <data name="SiteSettings.Url" xml:space="preserve">
     <value>رابط الحساب</value>
   </data>
+  <data name="SiteSettings.PortfolioWhatsApp" xml:space="preserve">
+    <value>زر واتساب في صفحة الأعمال الإبداعية</value>
+  </data>
+  <data name="SiteSettings.PortfolioWhatsAppHint" xml:space="preserve">
+    <value>يتحكم في زر واتساب العائم وأزرار التواصل في صفحة الأعمال الإبداعية. عند الإيقاف تعود الأزرار إلى صفحة التواصل في الموقع.</value>
+  </data>
+  <data name="SiteSettings.WhatsAppEnabled" xml:space="preserve">
+    <value>إظهار زر واتساب في الصفحة</value>
+  </data>
+  <data name="SiteSettings.WhatsAppNumber" xml:space="preserve">
+    <value>رقم واتساب</value>
+  </data>
+  <data name="SiteSettings.WhatsAppNumberHint" xml:space="preserve">
+    <value>بالصيغة الدولية، أرقام فقط دون + أو مسافات (مثال: 9665XXXXXXXX).</value>
+  </data>
+  <data name="SiteSettings.WhatsAppMessage" xml:space="preserve">
+    <value>الرسالة الجاهزة عند بدء المحادثة</value>
+  </data>
+  <data name="SiteSettings.WhatsAppMessageHint" xml:space="preserve">
+    <value>تظهر الرسالة مكتوبة مسبقاً في محادثة واتساب. مطلوبة عند تفعيل الزر.</value>
+  </data>
   <data name="Public.Support.TalkToUs" xml:space="preserve">تواصل معنا</data>
   <data name="Support.Hint" xml:space="preserve">هل تحتاج إلى مساعدة؟</data>
   <data name="Support.Reply.Contact" xml:space="preserve">اترك بياناتك وسيتواصل معك أحد أفراد الفريق.</data>
@@ -5301,6 +5322,21 @@
   <data name="Commerce.Products.Empty" xml:space="preserve">
     <value>لا توجد منتجات بعد.</value>
   </data>
+  <data name="Commerce.Products.EmptyHint" xml:space="preserve">
+    <value>تظهر المنتجات التي تنشئها هنا. يبقى المنتج مسودة حتى يُوثَّق ويُنشر.</value>
+  </data>
+  <data name="Commerce.Products.CreateTitle" xml:space="preserve">
+    <value>إنشاء منتج جديد</value>
+  </data>
+  <data name="Commerce.Products.CreateHint" xml:space="preserve">
+    <value>ابدأ بالمعرّف الداخلي. أضف النص العربي والإنجليزي والباقات والتحقق في الصفحة التالية.</value>
+  </data>
+  <data name="Commerce.Products.KeyPlaceholder" xml:space="preserve">
+    <value>example-product</value>
+  </data>
+  <data name="Commerce.Products.ListTitle" xml:space="preserve">
+    <value>كل المنتجات</value>
+  </data>
   <data name="Commerce.Product.Key" xml:space="preserve">
     <value>المعرّف الداخلي</value>
   </data>
@@ -5513,6 +5549,30 @@
   </data>
   <data name="Commerce.Invoices.Empty" xml:space="preserve">
     <value>لا توجد فواتير.</value>
+  </data>
+  <data name="Commerce.Invoices.EmptyHint" xml:space="preserve">
+    <value>أنشئ فاتورة من صفحة العميل. تُصدر الفواتير يدوياً.</value>
+  </data>
+  <data name="Commerce.Invoices.ListTitle" xml:space="preserve">
+    <value>كل الفواتير</value>
+  </data>
+  <data name="Commerce.Customers.Intro" xml:space="preserve">
+    <value>حسابات العملاء على الموقع وحالتها واشتراكاتهم المفتوحة.</value>
+  </data>
+  <data name="Commerce.Customers.ListTitle" xml:space="preserve">
+    <value>كل العملاء</value>
+  </data>
+  <data name="Commerce.Customers.EmptyHint" xml:space="preserve">
+    <value>تظهر هنا حسابات العملاء التي أُنشئت على الموقع.</value>
+  </data>
+  <data name="Commerce.Subscriptions.Intro" xml:space="preserve">
+    <value>راجع طلبات الاشتراك من العملاء وقرر تفعيلها أو رفضها أو إلغائها.</value>
+  </data>
+  <data name="Commerce.Subscriptions.ListTitle" xml:space="preserve">
+    <value>كل الاشتراكات</value>
+  </data>
+  <data name="Commerce.Subscriptions.EmptyHint" xml:space="preserve">
+    <value>تظهر هنا طلبات الاشتراك من العملاء للمراجعة.</value>
   </data>
   <data name="Commerce.InvoiceStatus.Draft" xml:space="preserve">
     <value>مسودة</value>

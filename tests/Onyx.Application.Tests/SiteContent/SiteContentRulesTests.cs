@@ -71,6 +71,37 @@ public sealed class SiteContentRulesTests
     }
 
     [Fact]
+    public void Settings_validate_the_portfolio_whats_app_button()
+    {
+        var valid = new SiteSettingsContentValidator().Validate(new SiteSettingsContent
+        {
+            PortfolioWhatsApp = new SiteWhatsAppChannel
+            {
+                Enabled = true,
+                Number = "966500000000",
+                Message = new Dictionary<string, string> { ["ar"] = "مرحباً" },
+            },
+        });
+        var missingNumber = new SiteSettingsContentValidator().Validate(new SiteSettingsContent
+        {
+            PortfolioWhatsApp = new SiteWhatsAppChannel { Enabled = true, Message = new Dictionary<string, string> { ["ar"] = "مرحباً" } },
+        });
+        var missingMessage = new SiteSettingsContentValidator().Validate(new SiteSettingsContent
+        {
+            PortfolioWhatsApp = new SiteWhatsAppChannel { Enabled = true, Number = "966500000000" },
+        });
+        var badNumber = new SiteSettingsContentValidator().Validate(new SiteSettingsContent
+        {
+            PortfolioWhatsApp = new SiteWhatsAppChannel { Enabled = false, Number = "+966 50 000 0000" },
+        });
+
+        Assert.True(valid.IsValid, string.Join("; ", valid.Errors));
+        Assert.False(missingNumber.IsValid);
+        Assert.False(missingMessage.IsValid);
+        Assert.False(badNumber.IsValid);
+    }
+
+    [Fact]
     public void Settings_reject_unconfigured_languages()
     {
         var result = new SiteSettingsContentValidator().Validate(new SiteSettingsContent { CompanyName = new Dictionary<string, string> { ["fr"] = "Onyx" } });

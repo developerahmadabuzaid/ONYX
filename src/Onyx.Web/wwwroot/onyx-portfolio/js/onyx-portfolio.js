@@ -125,7 +125,7 @@
     marks.forEach(function (m) { if (pct >= m && !hit[m]) { hit[m] = 1; track("pf_scroll_depth", { percent: m }); } });
     if (fl) {
       var nearContact = contact ? contact.getBoundingClientRect().top < innerHeight * 0.9 : false;
-      fl.classList.toggle("on", scrollY > innerHeight * 0.7 && !nearContact && !document.documentElement.classList.contains("onx-lock"));
+      fl.classList.toggle("on", !nearContact && !document.documentElement.classList.contains("onx-lock"));
     }
   }
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });

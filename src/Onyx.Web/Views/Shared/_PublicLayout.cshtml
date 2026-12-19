@@ -32,6 +32,8 @@
     var displayFont = lang == "ar" ? "readex-pro-arabic-600" : "geist-latin-600";
     var year = Clock.GetUtcNow().Year.ToString(CultureInfo.InvariantCulture);
     var current = ViewData["Nav"] as string;
+    // Standalone pages (the creative portfolio) keep the head, scripts, consent banner and analytics, without the site chrome.
+    var hideChrome = ViewData["HideChrome"] as bool? == true;
     // Customer sign-in (its own cookie, never the staff one): "My account" when signed in, otherwise "Sign in".
     var customerSignedIn = (await Context.AuthenticateAsync(Onyx.Web.Customers.CustomerWebAuth.Scheme)).Succeeded;
     var accountHref = Routes.PathFor(customerSignedIn ? Onyx.Web.Customers.CustomerPages.Account : Onyx.Web.Customers.CustomerPages.SignIn, CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
@@ -116,7 +118,7 @@
     @await RenderSectionAsync("Scripts", required: false)
     <partial name="_AnalyticsTag" />
 </head>
-<body>
+<body class="@(hideChrome ? "standalone" : null)">
     @* Page-wide Luminous Onyx background. CSS-only layers: a restrained mineral facet and soft
        prismatic light fields, with rare hairline glints. The old radar sweep is retired; subtle
        signal points are homepage-only. Reduced-motion and small-screen fallbacks are in site.css.
@@ -197,7 +199,7 @@
     }
     </div>
     <a class="skip-link" href="#main">@T["Public.SkipToContent"]</a>
-    @if (suggested is not null)
+    @if (suggested is not null && !hideChrome)
     {
         @* Offered, never forced (CLAUDE.md §7): written in the suggested language. Closing it records the current language as the
            visitor's choice (same page, no JavaScript needed), so it does not come back. *@
@@ -212,6 +214,8 @@
             </div>
         </aside>
     }
+    @if (!hideChrome)
+    {
     <header class="site-header" data-header>
         <div class="container site-header__inner">
             @* Official ONYX logo (supplied raster, background removed without altering the mark). *@
@@ -365,6 +369,7 @@
             </div>
         </div>
     </header>
+    }
     @if (Copy.IsPreview)
     {
         @* Admin preview of an unpublished draft (authenticated, noindex). *@
@@ -373,6 +378,8 @@
     <main id="main" tabindex="-1" class="@(ViewData["PageClass"] as string ?? "page")">
         @RenderBody()
     </main>
+    @if (!hideChrome)
+    {
     <footer class="site-footer">
         <div class="container site-footer__top">
             <div class="site-footer__brand">
@@ -502,12 +509,16 @@
             <a class="site-footer__staff" href="/admin" rel="nofollow">@T["Public.Footer.EmployeeLogin"]</a>
         </div>
     </footer>
+    }
     @if (!Consent.HasDecision)
     {
         <partial name="_ConsentBanner" model="returnPath" />
     }
     @* Customer-service chat. A rule-based concierge: fixed bilingual strings plus quick replies that link
        to real routes. No conversational AI, no invented answers, no data collected. *@
-    <partial name="_SupportChat" model="(links.Contact, links.StartProject, links.BookConsultation, links.Services, links.Work, returnPath)" />
+    @if (!hideChrome)
+    {
+        <partial name="_SupportChat" model="(links.Contact, links.StartProject, links.BookConsultation, links.Services, links.Work, returnPath)" />
+    }
 </body>
 </html>

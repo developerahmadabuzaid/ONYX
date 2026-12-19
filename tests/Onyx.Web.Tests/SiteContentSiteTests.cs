@@ -307,10 +307,14 @@ public sealed class SiteContentSiteTests : IAsyncLifetime
             ["office|0|name|en"] = "Riyadh — Granada District, Saudi Arabia",
             ["social|0|network"] = "linkedin",
             ["social|0|url"] = "https://www.example.test/onyx",
+            ["whatsappEnabled"] = "true",
+            ["whatsappNumber"] = "966500000000",
+            ["whatsappMessage|ar"] = "مرحباً، أود الاستفسار.",
             ["version"] = "0",
             ["exists"] = "false",
         });
 
+        Assert.Contains("name=\"whatsappEnabled\"", html, StringComparison.Ordinal);
         Assert.Contains("value=\"Riyadh — Granada District, Saudi Arabia\"", WebUtility.HtmlDecode(html), StringComparison.Ordinal);
         Assert.DoesNotContain("@example.test", html, StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
@@ -320,6 +324,9 @@ public sealed class SiteContentSiteTests : IAsyncLifetime
         Assert.Equal("https://www.example.test/onyx", Assert.Single(settings.SocialLinks).Url);
         Assert.Single(settings.Offices);
         Assert.Empty(settings.Phones);
+        Assert.True(settings.PortfolioWhatsApp!.Enabled);
+        Assert.Equal("966500000000", settings.PortfolioWhatsApp.Number);
+        Assert.Equal("مرحباً، أود الاستفسار.", settings.PortfolioWhatsApp.Message["ar"]);
     }
 
     [Fact]

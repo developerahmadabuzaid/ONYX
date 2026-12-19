@@ -286,7 +286,7 @@
 }
 
 /* With the consent banner on screen it owns the bottom of the viewport, so the chat steps up to clear it. */
-body:has(.consent) .support-chat { --chat-bottom: 8.5rem; }
+body:has(.consent) .support-chat { --chat-bottom: 6rem; }
 @media (min-width: 48rem) {
     body:has(.consent) .support-chat { --chat-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem)); }
 }
@@ -1076,8 +1076,8 @@ main:focus { outline: none; }
 /* A 2D ecosystem diagram: a central AI-agents hub and four orbiting labelled nodes, each linked
    to a hover-revealed popover with description and three points. Wide screens show the visual;
    narrow screens show only the accessible card list. */
-.aaas { padding-block: clamp(4.5rem, 8vw, 7rem); }
-.aaas__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem; align-items: end; margin-block-end: clamp(2rem, 4vw, 3rem); }
+.aaas { padding-block: clamp(3rem, 5.5vw, 4.5rem); }
+.aaas__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem; align-items: end; margin-block-end: clamp(1.5rem, 3vw, 2rem); }
 .aaas__head-main { display: flex; flex-direction: column; gap: 0.625rem; }
 .aaas__head-aside { color: var(--ink-2); }
 
@@ -1315,10 +1315,10 @@ main:focus { outline: none; }
 }
 
 /* Agent cards: the semantic, accessible version of the diagram. Always visible. */
-.aaas__agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; padding: 0; margin: 0 0 2.5rem; list-style: none; }
+.aaas__agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; padding: 0; margin: 0 0 1.5rem; list-style: none; }
 .aaas-card {
-    position: relative; display: flex; flex-direction: column; gap: 0.875rem;
-    padding: 1.5rem 1.75rem;
+    position: relative; display: flex; flex-direction: column; gap: 0.625rem;
+    padding: 1.125rem 1.25rem;
     border: 1px solid var(--line); border-radius: var(--radius-lg);
     background: var(--grad-card);
     box-shadow: var(--shadow-sm);
@@ -1341,8 +1341,9 @@ main:focus { outline: none; }
 .aaas-card--voice:hover { border-color: var(--sun-soft); }
 .aaas-card--feasibility:hover { border-color: var(--teal-soft); }
 .aaas-card--decision:hover { border-color: var(--pillar-agents-soft); }
-.aaas-card__head { display: flex; align-items: center; gap: 0.875rem; }
-.aaas-card__icon { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; flex: none; border-radius: 999px; border: 1px solid currentColor; background: var(--paper); }
+.aaas-card__head { display: flex; align-items: center; gap: 0.75rem; }
+.aaas-card__icon { display: inline-grid; place-items: center; inline-size: 2.125rem; block-size: 2.125rem; flex: none; border-radius: 999px; border: 1px solid currentColor; background: var(--paper); }
+.aaas-card__icon .icon { inline-size: 1.125rem; block-size: 1.125rem; }
 .aaas-card--monitoring .aaas-card__icon { color: var(--sky-3); }
 .aaas-card--security .aaas-card__icon { color: var(--violet-2); }
 .aaas-card--seo .aaas-card__icon { color: var(--green-2); }
@@ -1350,12 +1351,12 @@ main:focus { outline: none; }
 .aaas-card--voice .aaas-card__icon { color: var(--sun-2); }
 .aaas-card--feasibility .aaas-card__icon { color: var(--teal-2); }
 .aaas-card--decision .aaas-card__icon { color: var(--pillar-agents-ink); }
-.aaas-card__title { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.005em; }
+.aaas-card__title { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.005em; }
 :lang(ar) .aaas-card__title { letter-spacing: 0; }
-.aaas-card__text { margin: 0; font-size: 0.9375rem; line-height: 1.7; color: var(--ink-2); }
-:lang(ar) .aaas-card__text { line-height: 1.9; }
-.aaas-card__points { display: grid; gap: 0.375rem; padding: 0; margin: 0; list-style: none; }
-.aaas-card__points li { position: relative; padding-inline-start: 1.25rem; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
+.aaas-card__text { margin: 0; font-size: 0.875rem; line-height: 1.65; color: var(--ink-2); }
+:lang(ar) .aaas-card__text { line-height: 1.8; }
+.aaas-card__points { display: grid; gap: 0.25rem; padding: 0; margin: 0; list-style: none; }
+.aaas-card__points li { position: relative; padding-inline-start: 1.125rem; font-size: 0.8125rem; line-height: 1.55; color: var(--muted); }
 .aaas-card__points li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 0.5em; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 999px; background: currentColor; opacity: 0.55; }
 .aaas-card--monitoring .aaas-card__points li { color: var(--ink-2); }
 .aaas-card--security .aaas-card__points li { color: var(--ink-2); }
@@ -1363,8 +1364,8 @@ main:focus { outline: none; }
 .aaas-card--automation .aaas-card__points li { color: var(--ink-2); }
 .aaas-card--voice .aaas-card__points li { color: var(--ink-2); }
 
-.aaas__more { text-align: center; margin-block-start: 0.5rem; }
-.aaas__more .button { padding-inline: 2rem; }
+.aaas__more { text-align: center; margin-block-start: 0.25rem; }
+.aaas__more .button { padding-inline: 1.5rem; }
 
 @media (max-width: 79.99rem) {
     .aaas__head { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
@@ -1602,28 +1603,29 @@ main.page { max-inline-size: var(--max); margin-inline: auto; padding: clamp(2.5
 
 /* Compact consent strip: one line, two equal choices, categories behind "Settings". */
 .consent {
-    position: fixed; inset-inline: 0.75rem; inset-block-end: max(0.75rem, env(safe-area-inset-bottom)); z-index: 60;
-    max-inline-size: 46rem; padding: 0.75rem 0.875rem; border: 1px solid var(--line); border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--paper) 96%, transparent); box-shadow: var(--shadow-lg); font-size: 0.8125rem;
+    position: fixed; inset-inline: 0; inset-block-end: max(0.75rem, env(safe-area-inset-bottom)); z-index: 60;
+    inline-size: calc(100% - 1.5rem); max-inline-size: 34rem; margin-inline: auto; padding: 0.5rem 0.625rem;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: color-mix(in srgb, var(--paper) 96%, transparent); box-shadow: var(--shadow-md); font-size: 0.75rem;
 }
-.consent__form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.875rem; }
-.consent__text { flex: 1 1 18rem; margin: 0; color: var(--muted); line-height: 1.5; }
+.consent__form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.625rem; }
+.consent__text { flex: 1 1 14rem; margin: 0; color: var(--muted); line-height: 1.45; }
 .consent__text strong { color: var(--ink); font-weight: 600; }
-.consent__actions { display: flex; gap: 0.375rem; }
+.consent__actions { display: flex; gap: 0.25rem; }
 .consent button {
-    min-block-size: 2.25rem; padding-inline: 0.875rem; border: 1px solid var(--teal-2); border-radius: 999px;
-    background: var(--paper); color: var(--teal-2); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+    min-block-size: 1.875rem; padding-inline: 0.625rem; border: 1px solid var(--teal-2); border-radius: 999px;
+    background: var(--paper); color: var(--teal-2); font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; white-space: nowrap;
     transition: background-color var(--fast), color var(--fast), border-color var(--fast);
 }
 .consent button:hover { background: var(--teal-soft); color: var(--teal-3); border-color: var(--teal-3); }
 .consent__more { flex-basis: auto; }
 .consent__more summary {
-    display: inline-flex; align-items: center; min-block-size: 2.25rem; color: var(--teal-2); font-weight: 600;
+    display: inline-flex; align-items: center; min-block-size: 1.875rem; color: var(--teal-2); font-weight: 600; font-size: 0.75rem;
     text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none;
 }
 .consent__more summary::-webkit-details-marker { display: none; }
 .consent__more summary:focus-visible { outline: 2px solid var(--teal-2); outline-offset: 2px; border-radius: 4px; }
-.consent__more[open] { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.consent__more[open] { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.75rem; }
 .consent__more[open] summary { flex-basis: 100%; }
 .consent fieldset { display: flex; flex-wrap: wrap; gap: 0.375rem 1rem; margin: 0; padding: 0; border: 0; }
 .consent label { display: inline-flex; align-items: center; gap: 0.4rem; }
@@ -2458,8 +2460,8 @@ summary.sheet__link { cursor: pointer; }
    opacity and stroke offsets only — no filters — and the global reduced-motion rule freezes it on
    the final frame. Below 64rem only the core remains; the card list below carries the agents. */
 .ahub {
-    position: relative; inline-size: 100%; max-inline-size: 72rem; aspect-ratio: 1100 / 780;
-    margin: 0 auto clamp(3rem, 6vw, 5rem);
+    position: relative; inline-size: 100%; max-inline-size: 62rem; aspect-ratio: 1100 / 780;
+    margin: 0 auto clamp(2rem, 4vw, 3rem);
 }
 .ahub__links { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
 [dir="rtl"] .ahub__links { transform: scaleX(-1); }

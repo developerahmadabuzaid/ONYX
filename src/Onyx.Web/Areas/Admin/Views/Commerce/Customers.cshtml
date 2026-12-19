@@ -5,55 +5,88 @@
     Layout = "_AdminLayout";
     ViewData["TitleKey"] = "Nav.CommerceCustomers";
     var statuses = new[] { "", "PendingVerification", "Active", "Disabled" };
+    var current = ViewData["Status"] as string ?? "";
 }
-<div class="d-head">
-    <h1>@T["Nav.CommerceCustomers"]</h1>
-</div>
+<header class="ws-head ws-head--hero">
+    <div class="ws-head__text">
+        <p class="ws-eyebrow">@T["Nav.Group.Commerce"]</p>
+        <h1>@T["Nav.CommerceCustomers"]</h1>
+        <p class="ws-sub">@T["Commerce.Customers.Intro"]</p>
+    </div>
+    @if (Model.TotalCount > 0)
+    {
+        <div class="ws-head__tools">
+            <span class="cp-count"><partial name="_AdminIcon" model='"users"' />@T["Commerce.Total", Model.TotalCount]</span>
+        </div>
+    }
+</header>
 <partial name="_CmsMessages" />
-<form method="get" asp-action="Customers" class="d-form d-form--row">
-    <label>@T["Commerce.Search"] <input name="search" value="@ViewData["Search"]" maxlength="100"></label>
-    <label>@T["Commerce.Status"]
-        <select name="status">
+
+<form method="get" asp-action="Customers" class="cp-filter" role="search">
+    <div class="cp-filter__field">
+        <label for="customer-search">@T["Commerce.Search"]</label>
+        <input id="customer-search" type="search" name="search" value="@ViewData["Search"]" maxlength="100">
+    </div>
+    <div class="cp-filter__field">
+        <label for="customer-status">@T["Commerce.Status"]</label>
+        <select id="customer-status" name="status">
             @foreach (var status in statuses)
             {
-                <option value="@status" selected="@((ViewData["Status"] as string ?? "") == status)">@(status == "" ? T["Commerce.All"] : T["Commerce.CustomerStatus." + status])</option>
+                <option value="@status" selected="@(current == status)">@(status == "" ? T["Commerce.All"] : T["Commerce.CustomerStatus." + status])</option>
             }
         </select>
-    </label>
-    <div class="d-form__actions"><button class="btn" type="submit">@T["Commerce.Filter"]</button></div>
+    </div>
+    <button class="btn btn--primary" type="submit"><partial name="_AdminIcon" model='"funnel"' />@T["Commerce.Filter"]</button>
 </form>
+
 @if (Model.Items.Count == 0)
 {
-    <p class="hint">@T["Commerce.Customers.Empty"]</p>
+    <div class="a-empty cp-empty">
+        <span class="a-empty__icon"><partial name="_AdminIcon" model='"users"' /></span>
+        <p class="cp-empty__title">@T["Commerce.Customers.Empty"]</p>
+        <p class="hint">@T["Commerce.Customers.EmptyHint"]</p>
+    </div>
 }
 else
 {
-    <div class="d-table-wrap">
-        <table class="d-table">
-            <thead>
-                <tr>
-                    <th scope="col">@T["Form.Name"]</th>
-                    <th scope="col">@T["Form.Email"]</th>
-                    <th scope="col">@T["Form.Company"]</th>
-                    <th scope="col">@T["Commerce.Status"]</th>
-                    <th scope="col">@T["Commerce.Customers.Open"]</th>
-                    <th scope="col">@T["Commerce.Customers.Joined"]</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var customer in Model.Items)
-                {
+    <section class="panel a-table-card cp-list" aria-labelledby="cp-customers-title">
+        <header class="a-table-card__head">
+            <h2 id="cp-customers-title">@T["Commerce.Customers.ListTitle"]</h2>
+            <span class="d-count" dir="ltr">@Model.TotalCount</span>
+        </header>
+        <div class="a-table-scroll">
+            <table class="data-table d-table">
+                <thead>
                     <tr>
-                        <td><a asp-action="Customer" asp-route-id="@customer.Id" dir="auto">@customer.DisplayName</a></td>
-                        <td dir="ltr">@customer.Email</td>
-                        <td dir="auto">@customer.Company</td>
-                        <td><span class="badge">@T["Commerce.CustomerStatus." + customer.Status]</span></td>
-                        <td>@customer.OpenSubscriptions</td>
-                        <td dir="ltr">@customer.CreatedAtUtc.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
+                        <th scope="col">@T["Form.Name"]</th>
+                        <th scope="col">@T["Form.Email"]</th>
+                        <th scope="col">@T["Form.Company"]</th>
+                        <th scope="col">@T["Commerce.Status"]</th>
+                        <th scope="col">@T["Commerce.Customers.Open"]</th>
+                        <th scope="col">@T["Commerce.Customers.Joined"]</th>
                     </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-    <p class="hint">@T["Commerce.Total", Model.TotalCount]</p>
+                </thead>
+                <tbody>
+                    @foreach (var customer in Model.Items)
+                    {
+                        var statusClass = customer.Status switch
+                        {
+                            "Active" => "status status--live",
+                            "PendingVerification" => "status status--draft",
+                            "Disabled" => "status status--warning",
+                            _ => "status status--default",
+                        };
+                        <tr>
+                            <td><a class="d-title" asp-action="Customer" asp-route-id="@customer.Id" dir="auto">@customer.DisplayName</a></td>
+                            <td dir="ltr">@customer.Email</td>
+                            <td dir="auto">@customer.Company</td>
+                            <td><span class="@statusClass">@T["Commerce.CustomerStatus." + customer.Status]</span></td>
+                            <td class="d-num">@customer.OpenSubscriptions</td>
+                            <td dir="ltr">@customer.CreatedAtUtc.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
 }

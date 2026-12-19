@@ -4,49 +4,84 @@
 @{
     Layout = "_AdminLayout";
     ViewData["TitleKey"] = "Nav.CommerceInvoices";
-    var current = ViewData["Status"] as string;
+    var current = ViewData["Status"] as string ?? "";
     var statuses = new[] { "", "Draft", "Issued", "Paid", "Void" };
 }
-<div class="d-head">
-    <h1>@T["Nav.CommerceInvoices"]</h1>
-</div>
+<header class="ws-head ws-head--hero">
+    <div class="ws-head__text">
+        <p class="ws-eyebrow">@T["Nav.Group.Commerce"]</p>
+        <h1>@T["Nav.CommerceInvoices"]</h1>
+        <p class="ws-sub">@T["Commerce.Invoices.Intro"]</p>
+    </div>
+    @if (Model.TotalCount > 0)
+    {
+        <div class="ws-head__tools">
+            <span class="cp-count"><partial name="_AdminIcon" model='"receipt"' />@T["Commerce.Total", Model.TotalCount]</span>
+        </div>
+    }
+</header>
 <partial name="_CmsMessages" />
-<p class="hint">@T["Commerce.Invoices.Intro"]</p>
-<nav class="d-tabs" aria-label="@T["Commerce.Status"]">
+
+<nav class="chips" aria-label="@T["Commerce.Status"]">
     @foreach (var status in statuses)
     {
-        <a asp-action="Invoices" asp-route-status="@status" aria-current="@((current ?? "") == status ? "page" : null)">@(status == "" ? T["Commerce.All"] : T["Commerce.InvoiceStatus." + status])</a>
+        var tone = status switch
+        {
+            "Draft" => " chip--tone tone-amber",
+            "Issued" => " chip--tone tone-sky",
+            "Paid" => " chip--tone tone-green",
+            _ => "",
+        };
+        <a class="chip@(tone)@(current == status ? " is-active" : "")" asp-action="Invoices" asp-route-status="@status" aria-current="@(current == status ? "page" : null)">@(status == "" ? T["Commerce.All"] : T["Commerce.InvoiceStatus." + status])</a>
     }
 </nav>
+
 @if (Model.Items.Count == 0)
 {
-    <p class="hint">@T["Commerce.Invoices.Empty"]</p>
+    <div class="a-empty cp-empty">
+        <span class="a-empty__icon"><partial name="_AdminIcon" model='"receipt"' /></span>
+        <p class="cp-empty__title">@T["Commerce.Invoices.Empty"]</p>
+        <p class="hint">@T["Commerce.Invoices.EmptyHint"]</p>
+    </div>
 }
 else
 {
-    <div class="d-table-wrap">
-        <table class="d-table">
-            <thead>
-                <tr>
-                    <th scope="col">@T["Customer.Invoice.Number"]</th>
-                    <th scope="col">@T["Commerce.Invoice.Customer"]</th>
-                    <th scope="col">@T["Commerce.Status"]</th>
-                    <th scope="col">@T["Customer.Invoice.Total"]</th>
-                    <th scope="col">@T["Customer.Invoice.Due"]</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var invoice in Model.Items)
-                {
+    <section class="panel a-table-card cp-list" aria-labelledby="cp-invoices-title">
+        <header class="a-table-card__head">
+            <h2 id="cp-invoices-title">@T["Commerce.Invoices.ListTitle"]</h2>
+            <span class="d-count" dir="ltr">@Model.TotalCount</span>
+        </header>
+        <div class="a-table-scroll">
+            <table class="data-table d-table">
+                <thead>
                     <tr>
-                        <td><a asp-action="Invoice" asp-route-id="@invoice.Id" dir="ltr">@(invoice.Number ?? T["Commerce.InvoiceStatus.Draft"].Value)</a></td>
-                        <td><a asp-action="Customer" asp-route-id="@invoice.CustomerId" dir="auto">@invoice.CustomerName</a></td>
-                        <td><span class="badge">@T["Commerce.InvoiceStatus." + invoice.Status]</span></td>
-                        <td dir="ltr">@invoice.Total.ToString("N2", CultureInfo.InvariantCulture) @invoice.Currency</td>
-                        <td dir="ltr">@invoice.DueOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
+                        <th scope="col">@T["Customer.Invoice.Number"]</th>
+                        <th scope="col">@T["Commerce.Invoice.Customer"]</th>
+                        <th scope="col">@T["Commerce.Status"]</th>
+                        <th scope="col">@T["Customer.Invoice.Total"]</th>
+                        <th scope="col">@T["Customer.Invoice.Due"]</th>
                     </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+                </thead>
+                <tbody>
+                    @foreach (var invoice in Model.Items)
+                    {
+                        var statusClass = invoice.Status switch
+                        {
+                            "Paid" => "status status--live",
+                            "Issued" => "status status--info",
+                            "Draft" => "status status--draft",
+                            _ => "status status--default",
+                        };
+                        <tr>
+                            <td><a class="d-key" asp-action="Invoice" asp-route-id="@invoice.Id" dir="ltr">@(invoice.Number ?? T["Commerce.InvoiceStatus.Draft"].Value)</a></td>
+                            <td><a class="d-title" asp-action="Customer" asp-route-id="@invoice.CustomerId" dir="auto">@invoice.CustomerName</a></td>
+                            <td><span class="@statusClass">@T["Commerce.InvoiceStatus." + invoice.Status]</span></td>
+                            <td class="d-num" dir="ltr">@invoice.Total.ToString("N2", CultureInfo.InvariantCulture) @invoice.Currency</td>
+                            <td dir="ltr">@invoice.DueOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
 }

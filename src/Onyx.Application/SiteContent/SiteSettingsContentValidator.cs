@@ -9,6 +9,7 @@ internal sealed class SiteSettingsContentValidator : AbstractValidator<SiteSetti
     public const int MaxPhones = 5;
     public const int MaxOffices = 6;
     public const int MaxSocialLinks = 8;
+    public const int MaxWhatsAppMessageLength = 500;
 
     private static readonly HashSet<string> Languages = new(StringComparer.Ordinal) { "ar", "en" };
 
@@ -35,6 +36,17 @@ internal sealed class SiteSettingsContentValidator : AbstractValidator<SiteSetti
             link.RuleFor(item => item.Network).Must(network => SiteSocialLink.Networks.Contains(network)).WithMessage("Unknown social network.");
             link.RuleFor(item => item.Url).NotEmpty().MaximumLength(300).Must(BeHttpsUrl).WithMessage("Social links must be full https:// addresses.");
         });
+        RuleFor(settings => settings.PortfolioWhatsApp == null ? null : settings.PortfolioWhatsApp.Number)
+            .MaximumLength(15).Matches("^[0-9]{8,15}$").When(settings => !string.IsNullOrEmpty(settings.PortfolioWhatsApp?.Number))
+            .WithMessage("WhatsApp number: 8–15 digits, international format with no + or spaces.");
+        RuleFor(settings => settings.PortfolioWhatsApp == null ? null : settings.PortfolioWhatsApp.Message)
+            .Must(message => message is null || BeLocalized(MaxWhatsAppMessageLength)(message))
+            .WithMessage("WhatsApp message: Arabic/English text up to 500 characters.");
+        RuleFor(settings => settings.PortfolioWhatsApp)
+            .Must(whatsapp => whatsapp is null || whatsapp.Enabled != true
+                || (whatsapp.Number is { Length: >= 8 and <= 15 } number && number.All(char.IsAsciiDigit)
+                    && whatsapp.Message.Values.Any(text => !string.IsNullOrWhiteSpace(text))))
+            .WithMessage("An enabled WhatsApp button needs a number (8–15 digits) and a message.");
     }
 
     private static Func<IReadOnlyDictionary<string, string>, bool> BeLocalized(int maxLength) =>

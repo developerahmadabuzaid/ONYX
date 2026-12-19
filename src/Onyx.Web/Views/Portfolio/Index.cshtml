@@ -2,9 +2,10 @@
 @inject Onyx.Web.Localization.LocalizedRouteTable Routes
 @inject Onyx.Web.Content.SitePages.SitePageCatalog SitePages
 @{
-    // The creative portfolio, built from the site's own components (page hero, blocks, steps, buttons, call-to-action band) so it
-    // reads as one page of the website. SEO comes from the controller through SeoContext. The only page-specific pieces are the
-    // galleries (site.css → "Creative portfolio") and the video / image viewers (onyx-portfolio/js + css).
+    // The creative portfolio, standalone like the portfolio PDF: the cover mirrors the PDF's first page (top bar, purple
+    // heading, staggered collage, service pills), then the works follow in the site's own blocks. SEO comes from the
+    // controller through SeoContext. The only page-specific pieces are the galleries (site.css → "Creative portfolio") and
+    // the video / image viewers (onyx-portfolio/js + css).
     var assets = Url.Content("~/onyx-portfolio/");
     var links = Onyx.Web.Content.SiteLinks.For(Routes, SitePages, "ar");
     var ctaTarget = Model.CtaTarget;
@@ -114,36 +115,69 @@
 }
 <div class="pf onx-pf@(Model.ShowWhatsApp ? string.Empty : " no-wa")" id="onx-pf" data-site-home="@Model.SiteHome" data-cta-href="@Model.CtaHref" data-wa-number="@Model.WhatsAppNumber" data-wa-message="@Model.WhatsAppMessage" data-consent-analytics="@Model.ConsentAnalytics" data-consent-marketing="@Model.ConsentMarketing">
 
-    <header class="page-hero page-hero--service pf-hero" id="cover" data-section="cover">
-        <div class="container page-hero__inner pf-hero__inner">
-            <div class="page-hero__copy">
-                <p class="label">أونيكس للإنتاج الإبداعي</p>
-                <h1 class="page-title">من الفكرة <span class="pf-accent">إلى الظهور</span></h1>
-                <p class="lead page-hero__lead">نصنع محتوى بصريًا للشركات والعلامات التجارية: نطوّر الفكرة، ونجهّز المواهب، ونصوّر ونصمّم حتى يصبح العمل جاهزًا للنشر.</p>
-                <div class="page-hero__actions">
-                    <a class="button button--primary button--arrow" href="@Model.CtaHref" target="@ctaTarget" rel="@ctaRel" data-wa data-section="cover" data-cta="hero"><span>تواصل معنا</span></a>
-                    <a class="button button--secondary" href="#videos"><span>شاهد أعمالنا</span></a>
+    <header class="page-hero page-hero--service pf-cover" id="cover" data-section="cover">
+        <svg class="pf-ribbon" viewBox="0 0 1200 1500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+                <linearGradient id="pfRibbonA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#8b7ff0" stop-opacity=".5" />
+                    <stop offset=".55" stop-color="#b7aef7" stop-opacity=".32" />
+                    <stop offset="1" stop-color="#8b7ff0" stop-opacity=".06" />
+                </linearGradient>
+                <linearGradient id="pfRibbonB" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#a79cf5" stop-opacity="0" />
+                    <stop offset=".5" stop-color="#a79cf5" stop-opacity=".34" />
+                    <stop offset="1" stop-color="#7b6cf0" stop-opacity=".2" />
+                </linearGradient>
+            </defs>
+            <path d="M-140 90 C 180 10, 430 210, 590 500 C 740 770, 900 980, 1340 1090 L 1340 1230 C 840 1110, 640 880, 490 600 C 340 320, 160 140, -140 230 Z" fill="url(#pfRibbonA)" />
+            <path d="M-160 30 C 230 -50, 520 230, 690 560 C 840 850, 1010 1030, 1360 1140 L 1360 1200 C 980 1090, 790 890, 630 590 C 460 270, 220 40, -160 120 Z" fill="url(#pfRibbonB)" />
+            <path d="M-120 1330 C 240 1240, 520 1360, 760 1440 C 960 1500, 1120 1490, 1320 1430 L 1320 1520 C 1100 1580, 900 1580, 700 1520 C 460 1440, 200 1350, -120 1430 Z" fill="url(#pfRibbonB)" opacity=".7" />
+        </svg>
+        <div class="container pf-cover__inner">
+            <div class="pf-top">
+                <span class="pf-top__label">CREATIVE PORTFOLIO</span>
+                <a class="pf-top__logo" href="@Model.SiteHome" aria-label="ONYX">
+                    <img src="~/images/onyx-logo.png" asp-append-version="true" width="643" height="231" alt="ONYX">
+                </a>
+            </div>
+            <div class="pf-cover__copy">
+                <p class="pf-cover__eyebrow">أونكس للإنتاج الإبداعي</p>
+                <h1 class="pf-cover__title"><span class="pf-cover__line">من الفكرة</span><span class="pf-cover__line pf-accent">إلى الظهور</span></h1>
+                <p class="pf-cover__lead">نصنع محتوى بصريًا للشركات والعلامات التجارية: نطوّر الفكرة، ونجهّز المواهب، ونصوّر ونصمّم حتى يصبح العمل جاهزًا للنشر.</p>
+            </div>
+            <div class="pf-collage" aria-label="أعمال مختارة">
+                <div class="pf-collage__col pf-collage__col--a">
+                    <a class="pf-tile pf-collage__item zoom" href="@(assets)img/v1-l.webp" data-full="@(assets)img/v1-l.webp" data-work="v1" aria-label="تكبير: عمل من أعمال أونيكس">
+                        <img src="@(assets)img/v1-s.webp" width="600" height="962" alt="عمل من أعمال أونيكس" fetchpriority="high" decoding="async">
+                    </a>
+                    <a class="pf-tile pf-collage__item zoom" href="@(assets)img/fa05-l.webp" data-full="@(assets)img/fa05-l.webp" data-work="fa05" aria-label="تكبير: تصميم دعائي">
+                        <img src="@(assets)img/fa05-s.webp" width="600" height="400" alt="تصميم دعائي — عمل من أعمال أونيكس" decoding="async">
+                    </a>
                 </div>
-                <ul class="pf-pills" role="list" aria-label="خدماتنا الإبداعية">
-                    <li><a href="#videos">التصوير وإنتاج الفيديو</a></li>
-                    <li><a href="#ai-videos">الفيديو بالذكاء الاصطناعي</a></li>
-                    <li><a href="#talents">المودلز والمواهب</a></li>
-                    <li><a href="#identity">الهوية البصرية</a></li>
-                    <li><a href="#profiles">البروفايلات والعروض</a></li>
-                </ul>
+                <div class="pf-collage__col pf-collage__col--b">
+                    <a class="pf-tile pf-collage__item zoom" href="@(assets)img/sr01-l.webp" data-full="@(assets)img/sr01-l.webp" data-work="sr01" aria-label="تكبير: تصميم إعلاني">
+                        <img src="@(assets)img/sr01-s.webp" width="600" height="600" alt="تصميم إعلاني — عمل من أعمال أونيكس" decoding="async">
+                    </a>
+                    <a class="pf-tile pf-collage__item zoom" href="@(assets)img/ithaq_dev_1-l.webp" data-full="@(assets)img/ithaq_dev_1-l.webp" data-work="ithaq_dev_1" aria-label="تكبير: بروفايل شركة">
+                        <img src="@(assets)img/ithaq_dev_1-s.webp" width="600" height="400" alt="بروفايل شركة — عمل من أعمال أونيكس" decoding="async">
+                    </a>
+                </div>
+                <div class="pf-collage__col pf-collage__col--c">
+                    <a class="pf-tile pf-tile--video pf-collage__item vid" href="https://drive.google.com/file/d/1Vc6DKzzdL-OJ1enb0QNj8-ccCcqyoi2C/view" target="_blank" rel="noopener" data-vid="1Vc6DKzzdL-OJ1enb0QNj8-ccCcqyoi2C" data-orient="v" data-title="المقدمة — فيديو" aria-label="تشغيل: فيديو من أعمال أونيكس">
+                        <img src="@(assets)img/v4-s.webp" width="600" height="1067" alt="لقطة من فيديو من أعمال أونيكس" decoding="async">
+                        <span class="pf-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+                    </a>
+                </div>
             </div>
-            <div class="pf-collage">
-                <a class="pf-tile pf-tile--video pf-collage__main vid" href="https://drive.google.com/file/d/1Vc6DKzzdL-OJ1enb0QNj8-ccCcqyoi2C/view" target="_blank" rel="noopener" data-vid="1Vc6DKzzdL-OJ1enb0QNj8-ccCcqyoi2C" data-orient="v" data-title="المقدمة — فيديو" aria-label="تشغيل: فيديو من أعمال أونيكس">
-                    <img src="@(assets)img/v4-s.webp" width="600" height="1067" alt="لقطة من فيديو من أعمال أونيكس" fetchpriority="high" decoding="async">
-                    <span class="pf-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
-                </a>
-                <a class="pf-tile pf-collage__side zoom" href="@(assets)img/sr01-l.webp" data-full="@(assets)img/sr01-l.webp" data-work="sr01" aria-label="تكبير: تصميم إعلاني">
-                    <img src="@(assets)img/sr01-s.webp" width="600" height="600" alt="تصميم إعلاني — عمل من أعمال أونيكس" decoding="async">
-                </a>
-                <a class="pf-tile pf-collage__side zoom" href="@(assets)img/ithaq_dev_1-l.webp" data-full="@(assets)img/ithaq_dev_1-l.webp" data-work="ithaq_dev_1" aria-label="تكبير: بروفايل شركة">
-                    <img src="@(assets)img/ithaq_dev_1-s.webp" width="600" height="400" alt="بروفايل شركة — عمل من أعمال أونيكس" decoding="async">
-                </a>
-            </div>
+            <ul class="pf-pills" role="list" aria-label="خدماتنا الإبداعية">
+                <li><a href="#videos">التصوير وإنتاج الفيديو</a></li>
+                <li><a href="#talents">الأفكار والسيناريوهات والمحتوى</a></li>
+                <li><a href="#talents">توفير المودلز</a></li>
+                <li><a href="#talents">التعاقد مع المشاهير والممثلين</a></li>
+                <li><a href="#identity">الهوية البصرية والتصميم</a></li>
+                <li><a href="#profiles">بروفايلات الشركات والعروض</a></li>
+                <li><a href="#ai-videos">إنتاج الفيديو بالذكاء الاصطناعي</a></li>
+            </ul>
         </div>
     </header>
 
@@ -333,8 +367,21 @@
         </div>
     </section>
 
+    <footer class="pf-foot">
+        <div class="container pf-foot__row">
+            <a class="pf-foot__logo" href="@Model.SiteHome" aria-label="ONYX">
+                <img src="~/images/onyx-logo.png" asp-append-version="true" width="643" height="231" alt="ONYX" loading="lazy">
+            </a>
+            <p class="pf-foot__text" dir="ltr">onyxvanguardsolutions.com — ONYX — CREATIVE PORTFOLIO</p>
+        </div>
+    </footer>
+
     @if (Model.ShowWhatsApp)
     {
-        <a class="wa-float" href="@Model.CtaHref" target="_blank" rel="noopener" data-wa data-section="float" data-cta="floating" aria-label="تواصل معنا عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2zm4.4 11.7c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z" /></svg></a>
+        <a class="wa-float" href="@Model.CtaHref" target="_blank" rel="noopener" data-wa data-section="float" data-cta="floating" aria-label="تواصل معنا عبر واتساب">
+            <span class="wa-float__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2zm4.4 11.7c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z" /></svg></span>
+            <span class="wa-float__text" aria-hidden="true"><b>تواصل معنا عبر واتساب</b><small>أخبرنا بفكرتك ونساعدك في البدء</small></span>
+            <span class="wa-float__go" aria-hidden="true">ابدأ الآن</span>
+        </a>
     }
 </div>

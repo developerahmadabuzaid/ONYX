@@ -119,6 +119,30 @@
             </div>
         }
     </section>
+    <section class="panel">
+        <h2>@T["SiteSettings.PortfolioWhatsApp"]</h2>
+        <p class="hint">@T["SiteSettings.PortfolioWhatsAppHint"]</p>
+        <p>
+            <label class="check">
+                <input type="checkbox" name="whatsappEnabled" value="true" checked="@(current.PortfolioWhatsApp?.Enabled == true)">
+                @T["SiteSettings.WhatsAppEnabled"]
+            </label>
+            <input type="hidden" name="whatsappEnabled" value="false">
+        </p>
+        <div class="field">
+            <label for="whatsappNumber">@T["SiteSettings.WhatsAppNumber"]</label>
+            <input id="whatsappNumber" name="whatsappNumber" type="tel" value="@current.PortfolioWhatsApp?.Number" maxlength="15" dir="ltr" placeholder="9665…" autocomplete="off">
+            <p class="hint">@T["SiteSettings.WhatsAppNumberHint"]</p>
+        </div>
+        @foreach (var code in Model.Languages)
+        {
+            <div class="field" lang="@code" dir="@Languages.Direction(code)">
+                <label for="whatsappMessage-@code">@T["SiteSettings.WhatsAppMessage"] (@code.ToUpperInvariant())</label>
+                <input id="whatsappMessage-@code" name="whatsappMessage|@code" value="@SettingsEditorModel.Text(current.PortfolioWhatsApp?.Message, code)" maxlength="500">
+            </div>
+        }
+        <p class="hint">@T["SiteSettings.WhatsAppMessageHint"]</p>
+    </section>
     <div class="editor-footer">
         <button type="submit" class="btn btn--primary">@T["SiteContent.SaveDraft"]</button>
     </div>
